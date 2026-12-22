@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import type { Concert, ConcertCategory, Venue } from "../content/types";
 import venuesData from "../content/venues.json";
+import { concertPerformances } from "../lib/performances";
 
 const venues = venuesData as Record<string, Venue>;
 const EVENTBRITE_ORGANIZER_URL =
@@ -35,6 +36,7 @@ export default function ConcertCard({ concert, showProgram = true, poster }: Pro
   const isPast = concert.status === "past";
   const venue = concert.venueId ? venues[concert.venueId] : undefined;
   const venueDisplay = concert.venue ?? venue?.name ?? "";
+  const performances = concertPerformances(concert);
   return (
     <article
       className={
@@ -55,15 +57,22 @@ export default function ConcertCard({ concert, showProgram = true, poster }: Pro
         <div className="title-block">
           {concert.category && <CategoryPill category={concert.category} />}
           <h3 itemProp="name">{concert.title}</h3>
-          {Array.isArray(concert.dateDisplay) ? (
-            <time className="date date--multi" dateTime={concert.date} itemProp="startDate">
-              {concert.dateDisplay.map((d, i) => (
-                <span key={i} className="date-line">{d}</span>
+          {performances.length > 1 ? (
+            <span className="date date--multi">
+              {performances.map((p, i) => (
+                <time
+                  key={p.start}
+                  className="date-line"
+                  dateTime={p.start}
+                  itemProp={i === 0 ? "startDate" : undefined}
+                >
+                  {p.label}
+                </time>
               ))}
-            </time>
+            </span>
           ) : (
-            <time className="date" dateTime={concert.date} itemProp="startDate">
-              {concert.dateDisplay}
+            <time className="date" dateTime={performances[0].start} itemProp="startDate">
+              {performances[0].label}
             </time>
           )}
           <address

@@ -17,8 +17,12 @@ export type ConcertCategory = "masterworks" | "chamber" | "community" | "session
 export type Concert = {
   id: string;
   title: string;
-  date: string;          // ISO date
-  dateDisplay: string | string[];   // human-readable; array for multi-show runs
+  /**
+   * One entry per performance, in order: an ISO start time with its Pacific
+   * offset ("2027-04-01T19:00:00-07:00"), or a date ("2025-01-25") when no start
+   * time is published. Drives the visible dates and the event structured data.
+   */
+  performances: string[];
   venue?: string;         // optional override; otherwise derived from venues[venueId].name
   venueId?: string;       // key into venues.json
   status: "upcoming" | "past" | "tentative";  // tentative = planned but not public; hidden from the site

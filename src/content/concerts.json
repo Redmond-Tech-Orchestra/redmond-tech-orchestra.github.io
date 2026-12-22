@@ -2,10 +2,9 @@
   {
     "id": "pathetique-2027",
     "title": "Tchaikovsky Pathétique Symphony",
-    "date": "2027-04-01T19:00:00-07:00",
-    "dateDisplay": [
-      "April 1, 2027 · 7:00 PM",
-      "April 3, 2027 · 4:00 PM"
+    "performances": [
+      "2027-04-01T19:00:00-07:00",
+      "2027-04-03T16:00:00-07:00"
     ],
     "venueId": "redmond-performing-arts-center",
     "status": "upcoming",
@@ -21,10 +20,7 @@
   {
     "id": "moose-nov-2026",
     "title": "The Pastures Classic",
-    "date": "2026-11-13T18:30:00-07:00",
-    "dateDisplay": [
-      "November 13, 2026 · 6:30 PM"
-    ],
+    "performances": ["2026-11-13T18:30:00-08:00"],
     "venueId": "lwumc",
     "status": "past",
     "category": "chamber",
@@ -41,10 +37,7 @@
   {
     "id": "moose-aug-2026",
     "title": "Echoes & Ascents",
-    "date": "2026-08-21T17:30:00-07:00",
-    "dateDisplay": [
-      "August 21, 2026 · 5:30 PM"
-    ],
+    "performances": ["2026-08-21T17:30:00-07:00"],
     "venueId": "redmond-senior-center",
     "status": "past",
     "category": "chamber",
@@ -69,8 +62,7 @@
   {
     "id": "arts-in-the-park-2026",
     "title": "Arts in the Park - Redmond",
-    "date": "2026-09-05T18:30:00-07:00",
-    "dateDisplay": "September 5, 2026 · 6:30 PM",
+    "performances": ["2026-09-05T18:30:00-07:00"],
     "venueId": "downtown-park",
     "status": "past",
     "category": "community",
@@ -82,10 +74,7 @@
   {
     "id": "nov-2026",
     "title": "Origins of Modern Music",
-    "date": "2026-11-01T16:00:00-07:00",
-    "dateDisplay": [
-      "November 1, 2026 · 4:00 PM"
-    ],
+    "performances": ["2026-11-01T16:00:00-08:00"],
     "venueId": "meydenbauer-convention-center",
     "status": "past",
     "category": "masterworks",
@@ -105,10 +94,9 @@
   {
     "id": "shakespeare-2026",
     "title": "All the World's a Song",
-    "date": "2026-07-16T19:00:00-07:00",
-    "dateDisplay": [
-      "July 16, 2026 · 7:00 PM",
-      "July 18, 2026 · 4:00 PM"
+    "performances": [
+      "2026-07-16T19:00:00-07:00",
+      "2026-07-18T16:00:00-07:00"
     ],
     "venueId": "redmond-performing-arts-center",
     "status": "past",
@@ -125,8 +113,7 @@
   {
     "id": "dvorak-chamber-2026",
     "title": "An Evening of DVOŘÁK: Chamber Music",
-    "date": "2026-04-22T19:00:00-07:00",
-    "dateDisplay": "April 22, 2026 · 7:00 PM",
+    "performances": ["2026-04-22T19:00:00-07:00"],
     "venueId": "redmond-senior-center",
     "status": "past",
     "category": "chamber",
@@ -149,8 +136,7 @@
   {
     "id": "symphonic-fantasia",
     "title": "Symphonic Fantasia",
-    "date": "2026-04-04T16:00:00-07:00",
-    "dateDisplay": "April 4, 2026 · 4:00 PM",
+    "performances": ["2026-04-04T16:00:00-07:00"],
     "venueId": "meydenbauer-convention-center",
     "status": "past",
     "category": "masterworks",
@@ -168,8 +154,7 @@
   {
     "id": "video-games-anime-2025",
     "title": "Video Games & Anime Recording Session",
-    "date": "2025-12-14T13:00:00-08:00",
-    "dateDisplay": "December 14, 2025",
+    "performances": ["2025-12-14"],
     "venueId": "crossroads-community-center",
     "status": "past",
     "category": "session",
@@ -191,8 +176,7 @@
   {
     "id": "tchaik-night",
     "title": "Tchaik Night",
-    "date": "2025-11-01T16:00:00-07:00",
-    "dateDisplay": "November 1, 2025 · 4:00 PM",
+    "performances": ["2025-11-01T16:00:00-07:00"],
     "venueId": "overlake-christian",
     "status": "past",
     "category": "masterworks",
@@ -208,8 +192,7 @@
   {
     "id": "chamber-spotlight-2025",
     "title": "Chamber Music: In the Spotlight",
-    "date": "2025-07-26T15:00:00-07:00",
-    "dateDisplay": "July 26, 2025 · 3:00 PM",
+    "performances": ["2025-07-26T15:00:00-07:00"],
     "venueId": "lwhs",
     "status": "past",
     "category": "chamber",
@@ -221,8 +204,7 @@
   {
     "id": "broadway-hollywood-2025",
     "title": "Broadway Lights, Hollywood Nights",
-    "date": "2025-07-19T16:00:00-07:00",
-    "dateDisplay": "July 19, 2025 · 4:00 PM",
+    "performances": ["2025-07-19T16:00:00-07:00"],
     "venueId": "overlake-christian",
     "status": "past",
     "category": "masterworks",
@@ -242,8 +224,7 @@
   {
     "id": "marymoor-grand-opening-2025",
     "title": "Marymoor Village Station Grand Opening",
-    "date": "2025-05-10T12:00:00-07:00",
-    "dateDisplay": "May 10, 2025 · 12:30 PM",
+    "performances": ["2025-05-10T12:30:00-07:00"],
     "venueId": "marymoor-station",
     "status": "past",
     "category": "community",
@@ -261,8 +242,7 @@
   {
     "id": "rach-fest",
     "title": "RACH FEST",
-    "date": "2025-04-03T19:00:00-07:00",
-    "dateDisplay": "April 3, 2025 · 7:00 PM",
+    "performances": ["2025-04-03T19:00:00-07:00"],
     "venueId": "meydenbauer",
     "status": "past",
     "category": "masterworks",
@@ -278,8 +258,7 @@
   {
     "id": "chime-concert-2025",
     "title": "25th Microsoft Asian Spring Festival Celebration",
-    "date": "2025-01-25T00:00:00-08:00",
-    "dateDisplay": "January 25, 2025",
+    "performances": ["2025-01-25"],
     "venueId": "overlake-christian",
     "status": "past",
     "category": "community",
@@ -291,8 +270,7 @@
   {
     "id": "harmony-in-motion",
     "title": "Harmony in Motion: A Symphonic Exploration",
-    "date": "2024-11-16T19:30:00-08:00",
-    "dateDisplay": "November 16, 2024 · 7:30 PM",
+    "performances": ["2024-11-16T19:30:00-08:00"],
     "venueId": "kpc",
     "status": "past",
     "category": "masterworks",
@@ -308,8 +286,7 @@
   {
     "id": "jurassic-park-freeway-2024",
     "title": "Jurassic Park at Freeway Park",
-    "date": "2024-09-05T18:00:00-07:00",
-    "dateDisplay": "September 5, 2024",
+    "performances": ["2024-09-05"],
     "venueId": "freeway-park",
     "status": "past",
     "category": "community",
@@ -324,8 +301,7 @@
   {
     "id": "rhythm-and-blues",
     "title": "Rhythm & Blues: A Musical Journey",
-    "date": "2024-07-18T19:30:00-07:00",
-    "dateDisplay": "July 18, 2024 · 7:30 PM",
+    "performances": ["2024-07-18T19:30:00-07:00"],
     "venueId": "kpc",
     "status": "past",
     "category": "masterworks",
@@ -343,8 +319,7 @@
   {
     "id": "starting-with-saint-saens",
     "title": "Starting with Saint-Saëns",
-    "date": "2024-03-30T15:00:00-07:00",
-    "dateDisplay": "March 30, 2024 · 3:00 PM",
+    "performances": ["2024-03-30T15:00:00-07:00"],
     "venueId": "carlson",
     "status": "past",
     "category": "masterworks",

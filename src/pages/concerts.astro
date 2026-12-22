@@ -8,25 +8,24 @@ import concertsData from "../content/concerts.json";
 import venuesData from "../content/venues.json";
 import site from "../content/site.json";
 import type { Concert, Venue } from "../content/types";
-import { pacificYear } from "../lib/pacificDate";
+import { concertStart, performanceSchedule } from "../lib/performances";
 import { ORIGIN } from "../lib/site";
 
 // Tentative concerts are tracked in concerts.json for planning but not shown publicly.
 const concerts = (concertsData as Concert[]).filter((c) => c.status !== "tentative");
 const venues = venuesData as Record<string, Venue>;
-const DEFAULT_DURATION_HOURS = 2;
 
+/** One MusicEvent per performance, each with its own start time and identity. */
 function buildEventJsonLd(c: Concert) {
   const venue = c.venueId ? venues[c.venueId] : undefined;
   const venueName = venue?.name ?? c.venue ?? "";
-  const start = new Date(c.date);
-  const end = new Date(start.getTime() + DEFAULT_DURATION_HOURS * 60 * 60 * 1000);
-  return {
+  return performanceSchedule(c).map(({ key, startDate, endDate }) => ({
     "@context": "https://schema.org",
     "@type": "MusicEvent",
+    "@id": `${ORIGIN}/concerts#${key}`,
     name: c.title,
-    startDate: c.date,
-    endDate: end.toISOString(),
+    startDate,
+    endDate,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: {
@@ -61,15 +60,15 @@ function buildEventJsonLd(c: Concert) {
           availability: "https://schema.org/InStock",
         }
       : undefined,
-  };
+  }));
 }
 
-const sorted = [...concerts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+const sorted = [...concerts].sort((a, b) => concertStart(b).getTime() - concertStart(a).getTime());
 
-// Group by the concert's year in Pacific time (not the build machine's timezone).
+// Group by the year of the first performance, as written in Pacific time.
 const groups = new Map<number, Concert[]>();
 for (const c of sorted) {
-  const year = pacificYear(new Date(c.date));
+  const year = Number(c.performances[0].slice(0, 4));
   if (!groups.has(year)) groups.set(year, []);
   groups.get(year)!.push(c);
 }
@@ -81,7 +80,7 @@ const heroImage = await responsiveImage("/img/heroes/orchestra-kpc.jpg", PRESETS
   title="Concerts"
   description="Upcoming and past Redmond Tech Orchestra concerts. Free and low-cost orchestral performances across Redmond, Bellevue, and the greater Eastside."
   path="/concerts"
-  jsonLd={[sorted.map(buildEventJsonLd)]}
+  jsonLd={[sorted.flatMap(buildEventJsonLd)]}
 >
   <PageHero title="Concerts" image={heroImage} />
   <section class="block">
