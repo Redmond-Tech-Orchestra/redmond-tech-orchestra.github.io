@@ -9,8 +9,13 @@ environment, server, deploy flows, request diagrams), see the
 
 ## Stack
 
-- **Vite + React + TypeScript** — fast dev, simple build, no framework lock-in
-- **React Router (HashRouter)** — multi-page routing that works on GitHub Pages without any server-side rewrites
+- **Astro (static output) + TypeScript**: every public page is pre-rendered to its own HTML file
+  (`/about` → `dist/about.html`) with its title, description, canonical URL, and Open Graph/Twitter
+  tags in the initial HTML. GitHub Pages serves each URL directly with HTTP 200, and unknown URLs get
+  `dist/404.html` with a real HTTP 404. URLs have no trailing slash (`/about`, not `/about/`).
+- **React islands**: React is only shipped to the browser for interactive pieces (the contact form,
+  the concert poster lightbox, and the community photo carousel). Other React components render to
+  static HTML at build time.
 - **Plain CSS** — single stylesheet at [src/styles.css](src/styles.css). No Tailwind, no CSS-in-JS, no preprocessor
 
 ## Two systems: content vs. presentation
@@ -36,37 +41,65 @@ to hide that link.
 
 To add a new concert, append an entry to `concerts.json`. To move a concert to the past, change its `status` from `"upcoming"` to `"past"`. Use `"status": "tentative"` for a concert that is planned but not public yet: it stays in `concerts.json` (so Moomie can track it) but is hidden from the site until it changes to `"upcoming"`.
 
-### 2. Presentation layer — [src/components/](src/components/) and [src/pages/](src/pages/)
+To add a new page, create `src/pages/<name>.astro` using `BaseLayout` (pass its title, description, and
+`path`), and add the path to `PUBLIC_ROUTES` in [src/lib/site.ts](src/lib/site.ts) so it appears in the sitemap.
 
-React components that read from the content layer and render the site. Styling lives in a single global stylesheet, [src/styles.css](src/styles.css), using CSS custom properties for theming (see the `:root` block).
+### Date-dependent content
+
+Because pages are pre-rendered, anything based on "today" is evaluated when the site is built, using the
+**Pacific (America/Los_Angeles) calendar date**:
+
+- Sponsor and individual donor recognition in `sponsors.json` is shown from its `startDate` (inclusive)
+  until the same date one year later (exclusive).
+- The footer copyright year.
+
+The production workflow rebuilds and redeploys daily just after midnight Pacific (see Deployment) so
+these stay current. To preview another day locally, set `SITE_BUILD_DATE`, for example
+`SITE_BUILD_DATE=2027-10-05 npm run build`.
+
+### 2. Presentation layer — [src/components/](src/components/), [src/views/](src/views/), and [src/pages/](src/pages/)
+
+Astro pages and React components that read from the content layer and render the site. Styling lives in a single global stylesheet, [src/styles.css](src/styles.css), using CSS custom properties for theming (see the `:root` block).
 
 ```
 src/
+  layouts/
+    BaseLayout.astro     # <head> metadata, header, footer
+  pages/                 # one file per URL (Astro file-based routing)
+    index.astro          # /
+    concerts.astro       # /concerts
+    community.astro      # /community
+    sponsors.astro       # /sponsors
+    sponsor.astro        # /sponsor
+    about.astro          # /about
+    contact.astro        # /contact (Formspree-powered form, React island)
+    donate.astro         # /donate
+    404.astro            # real 404 page for unknown URLs
+    sitemap.xml.ts       # /sitemap.xml, generated from src/lib/site.ts
+  views/                 # page bodies written as React components (rendered to static HTML)
   components/
-    Header.tsx        # site nav
-    Footer.tsx        # footer
-    PageHero.tsx      # blue page-title banner
-    ConcertCard.tsx   # one concert in the listing
-  pages/
-    Home.tsx          # /
-    Concerts.tsx      # /concerts
-    About.tsx         # /about
-    Contact.tsx       # /contact (Formspree-powered form)
-    Donate.tsx        # /donate
-    NotFound.tsx
-  App.tsx             # layout shell (header + outlet + footer)
-  main.tsx            # router setup
-  styles.css          # all styles
+    Header.astro         # site nav (tiny inline script for the mobile menu)
+    Footer.tsx           # footer
+    PageHero.tsx         # page-title banner
+    ConcertCard.tsx      # one concert in the listing
+    PosterLightbox.tsx   # poster thumbnail + full-size lightbox (island)
+    CommunityPhotos.tsx  # community carousel (island)
+  lib/
+    site.ts              # site origin + list of public routes (used for the sitemap)
+    pacificDate.ts       # build-time "today" in America/Los_Angeles
+    recognition.ts       # sponsor/donor recognition windows (+ tests)
+  styles.css             # all styles
 ```
 
 ## Local development
 
-Requires Node.js 20+.
+Requires Node.js 22.23.4+ (CI uses Node 24).
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # produces ./dist
+npm run dev      # http://localhost:3000
+npm test         # unit tests for date/recognition logic
+npm run build    # type-checks (astro check) and produces ./dist
 npm run preview  # preview the production build locally
 ```
 
@@ -75,7 +108,10 @@ npm run preview  # preview the production build locally
 ### Production
 
 Pushing to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml),
-which builds the site and publishes it to GitHub Pages. The custom domain
+which builds the site and publishes it to GitHub Pages. The same workflow also runs on a daily
+schedule (08:10 UTC, just after midnight Pacific) so date-dependent content is rebuilt. GitHub disables
+scheduled workflows in public repositories after 60 days without repository activity; if that happens,
+re-enable it from the Actions tab. The custom domain
 `redmondtechorchestra.org` is configured via [`public/CNAME`](public/CNAME).
 
 In the repo settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
@@ -93,6 +129,11 @@ The preview environment is **shared** — the most recent PR push wins. The site
 is served with `X-Robots-Tag: noindex` and a `Disallow: /` robots.txt so
 search engines never index it. Server-side configuration (nginx vhost, TLS,
 firewall) lives in the [infra repo](https://github.com/Redmond-Tech-Orchestra/infra).
+
+To match GitHub Pages, the preview server must resolve extensionless URLs to their generated
+`.html` file and return the generated 404 page for unknown URLs, for example
+`try_files $uri $uri.html $uri/ =404;` with `error_page 404 /404.html;`. A single-page-app fallback to
+`/index.html` would serve the home page at every route.
 
 Required GitHub Actions secrets for the preview workflow:
 

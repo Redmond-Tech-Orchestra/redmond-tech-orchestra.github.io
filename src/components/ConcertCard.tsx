@@ -1,8 +1,7 @@
-import { useState } from "react";
+import type { ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import type { Concert, ConcertCategory, Venue } from "../content/types";
 import venuesData from "../content/venues.json";
-import Lightbox from "./Lightbox";
 
 const venues = venuesData as Record<string, Venue>;
 const EVENTBRITE_ORGANIZER_URL =
@@ -28,13 +27,14 @@ export { CategoryPill };
 type Props = {
   concert: Concert;
   showProgram?: boolean;
+  /** Interactive poster, passed from Astro as a hydrated island in the `poster` slot. */
+  poster?: ReactNode;
 };
 
-export default function ConcertCard({ concert, showProgram = true }: Props) {
+export default function ConcertCard({ concert, showProgram = true, poster }: Props) {
   const isPast = concert.status === "past";
   const venue = concert.venueId ? venues[concert.venueId] : undefined;
   const venueDisplay = concert.venue ?? venue?.name ?? "";
-  const [lightboxOpen, setLightboxOpen] = useState(false);
   return (
     <article
       className={
@@ -163,31 +163,11 @@ export default function ConcertCard({ concert, showProgram = true }: Props) {
       </div>
 
       {concert.poster ? (
-        <button
-          type="button"
-          className="poster"
-          onClick={() => setLightboxOpen(true)}
-          aria-label={"View " + concert.title + " poster full size"}
-        >
-          <img
-            src={concert.poster}
-            alt={concert.title + " poster"}
-            loading="lazy"
-            itemProp="image"
-          />
-        </button>
+        poster
       ) : (
         <div className="poster-placeholder" aria-hidden="true">
           <span>Poster coming soon</span>
         </div>
-      )}
-
-      {lightboxOpen && concert.poster && (
-        <Lightbox
-          src={concert.poster}
-          alt={concert.title + " poster"}
-          onClose={() => setLightboxOpen(false)}
-        />
       )}
     </article>
   );

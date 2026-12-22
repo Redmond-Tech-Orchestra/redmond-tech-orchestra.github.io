@@ -1,17 +1,9 @@
-import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import { SectionEyebrow } from "../components/SectionEyebrow";
 import about from "../content/about.json";
 import site from "../content/site.json";
-import { usePageMeta } from "../hooks/usePageTitle";
 
 export default function About() {
-  usePageMeta({
-    title: "About",
-    description:
-      "Founded in 2024 by musicians working in tech, the Redmond Tech Orchestra is a community orchestra dedicated to making orchestral music accessible across the Eastside of Seattle.",
-    path: "/about",
-  });
   return (
     <>
       <PageHero title="About" backgroundImage="/img/hero-orchestra.jpg" />
@@ -24,9 +16,9 @@ export default function About() {
                 <p key={i}>{paragraph}</p>
               ))}
               <div className="mt-2">
-                <Link to="/concerts" className="btn">
+                <a href="/concerts" className="btn">
                   View Upcoming Concerts
-                </Link>
+                </a>
               </div>
             </div>
             <div>

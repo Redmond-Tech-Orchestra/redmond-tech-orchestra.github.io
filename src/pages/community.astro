@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero";
+import CommunityPhotos from "../components/CommunityPhotos";
+import { SectionEyebrow } from "../components/SectionEyebrow";
+import community from "../content/community.json";
+import type { CommunityContent } from "../content/types";
+
+const content = community as CommunityContent;
+---
+
+<BaseLayout
+  title="Community"
+  description="Redmond Tech Orchestra musicians visit local high schools to coach student orchestras, share repertoire, and inspire the next generation."
+  path="/community"
+>
+  <PageHero title={content.hero.eyebrow} backgroundImage={content.hero.image.src} />
+
+  <section class="block">
+    <div class="container">
+      <SectionEyebrow>{content.tagline}</SectionEyebrow>
+      {content.intro.map((paragraph) => <p class="intro-body community-intro">{paragraph}</p>)}
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <SectionEyebrow>{content.stats.heading}</SectionEyebrow>
+      <p class="intro-body community-intro">{content.stats.subheading}</p>
+      <div class="community-highlights">
+        {
+          content.stats.items.map((stat) => (
+            <div class="community-highlight">
+              <span class="community-highlight__number">{stat.number}</span>
+              <span class="community-highlight__label">{stat.label}</span>
+            </div>
+          ))
+        }
+      </div>
+      <CommunityPhotos client:visible photos={content.photos} />
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container community-cta">
+      <h2>{content.cta.heading}</h2>
+      <p>{content.cta.body}</p>
+      <p>
+        <a href={content.cta.buttonTo} class="btn">{content.cta.buttonLabel}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

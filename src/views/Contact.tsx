@@ -1,7 +1,5 @@
-import { useState, type FormEvent } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useEffect, useState, type FormEvent } from "react";
 import PageHero from "../components/PageHero";
-import { usePageMeta } from "../hooks/usePageTitle";
 import site from "../content/site.json";
 
 const TOPICS = ["General inquiry", "Joining the orchestra", "Sponsorship", "Press / media", "Outreach", "Other"];
@@ -18,19 +16,16 @@ const OPENINGS = [
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xvzlgljy";
 
 export default function Contact() {
-  usePageMeta({
-    title: "Contact",
-    description:
-      "Get in touch with the Redmond Tech Orchestra about joining, sponsorship, press inquiries, or anything else.",
-    path: "/contact",
-  });
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [searchParams] = useSearchParams();
-  const topicParam = searchParams.get("topic") ?? "";
-  const initialTopic = TOPICS.includes(topicParam) ? topicParam : "";
-  const [topic, setTopic] = useState(initialTopic);
+  const [topic, setTopic] = useState("");
+
+  // The page is pre-rendered, so read ?topic= after hydration.
+  useEffect(() => {
+    const topicParam = new URLSearchParams(window.location.search).get("topic") ?? "";
+    if (TOPICS.includes(topicParam)) setTopic(topicParam);
+  }, []);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -83,7 +78,7 @@ export default function Contact() {
       />
       <section className="block">
         <div className="container">
-          <form className="form-card" onSubmit={onSubmit}>
+          <form className="form-card" action={FORMSPREE_ENDPOINT} method="POST" onSubmit={onSubmit}>
             <div className="form-row two">
               <div>
                 <label htmlFor="firstName">First name</label>

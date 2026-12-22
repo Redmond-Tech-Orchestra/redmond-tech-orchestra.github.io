@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
 import site from "../content/site.json";
+import { buildNow, pacificYear } from "../lib/pacificDate";
 import { InstagramIcon, FacebookIcon, YouTubeIcon, TikTokIcon, EventbriteIcon } from "./Icons";
 
 const socialLinks = [
@@ -11,7 +11,7 @@ const socialLinks = [
 ] as const;
 
 export default function Footer() {
-  const year = new Date().getFullYear();
+  const year = pacificYear(buildNow());
   return (
     <footer className="site-footer">
       <div className="container">
@@ -22,8 +22,8 @@ export default function Footer() {
         <nav aria-label="Footer">
           <h4>Links</h4>
           <ul className="links">
-            <li><Link to="/contact">Contact</Link></li>
-            <li><Link to="/donate">Donate</Link></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/donate">Donate</a></li>
             <li>
               <a href={site.bylawsUrl} target="_blank" rel="noopener noreferrer">
                 Bylaws

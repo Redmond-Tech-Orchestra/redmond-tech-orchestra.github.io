@@ -1,15 +1,7 @@
-import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import site from "../content/site.json";
-import { usePageMeta } from "../hooks/usePageTitle";
 
 export default function Donate() {
-  usePageMeta({
-    title: "Donate",
-    description:
-      "Support the Redmond Tech Orchestra. Donations to our 501(c)(3) nonprofit are tax-deductible and help us keep concerts free and accessible.",
-    path: "/donate",
-  });
   return (
     <>
       <PageHero title="Support our growth" />
@@ -26,8 +18,8 @@ export default function Donate() {
           </p>
           <p>
             Interested in sponsoring as a business?{" "}
-            <Link to="/sponsor">See our 2026&ndash;27 sponsorship packages</Link>{" "}
-            or <Link to="/contact?topic=Sponsorship">reach out via our contact form</Link>.
+            <a href="/sponsor">See our 2026&ndash;27 sponsorship packages</a>{" "}
+            or <a href="/contact?topic=Sponsorship">reach out via our contact form</a>.
           </p>
           <div className="mt-2">
             <a className="btn btn-gold" href={site.donateUrl} target="_blank" rel="noopener noreferrer">

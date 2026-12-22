@@ -2,8 +2,6 @@ import PageHero from "../components/PageHero";
 import { SectionEyebrow } from "../components/SectionEyebrow";
 import sponsorship from "../content/sponsorship.json";
 import type { SponsorshipContent, SponsorshipImage } from "../content/types";
-import { usePageMeta } from "../hooks/usePageTitle";
-import { Link } from "react-router-dom";
 
 const content = sponsorship as SponsorshipContent;
 
@@ -37,12 +35,6 @@ function TierTable({ tiers }: { tiers: { name: string; price: string; benefits: 
 }
 
 export default function Sponsorship() {
-  usePageMeta({
-    title: "Sponsorship",
-    description:
-      "Partner with the Redmond Tech Orchestra for the 2026–27 season. Annual and per-concert sponsorship packages connecting your business with 3,000+ attendees per concert.",
-    path: "/sponsor",
-  });
 
   return (
     <>
@@ -152,7 +144,7 @@ export default function Sponsorship() {
           {content.contact.image && <SponsorFigure image={content.contact.image} />}
           <p>{content.contact.body}</p>
           <p style={{ textAlign: "center" }}>
-            <Link to="/contact?topic=Sponsorship" className="btn">Use the contact form</Link>
+            <a href="/contact?topic=Sponsorship" className="btn">Use the contact form</a>
           </p>
         </div>
       </section>

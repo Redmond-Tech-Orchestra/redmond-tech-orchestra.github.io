@@ -3,6 +3,11 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Rebuild daily so build-time, date-dependent content (sponsor/donor
+  # recognition windows, footer year) stays current. 08:10 UTC is just after
+  # midnight Pacific in both PST (00:10) and PDT (01:10).
+  schedule:
+    - cron: "10 8 * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,9 +26,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm test
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

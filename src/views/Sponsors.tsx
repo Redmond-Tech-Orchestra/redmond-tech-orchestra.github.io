@@ -4,56 +4,15 @@ import type {
   Sponsor,
   SponsorsContent,
 } from "../content/types";
-import { usePageMeta } from "../hooks/usePageTitle";
 import { SectionEyebrow } from "../components/SectionEyebrow";
 import PageHero from "../components/PageHero";
-import { Link } from "react-router-dom";
+import { buildNow } from "../lib/pacificDate";
+import { getActiveRecognitions } from "../lib/recognition";
 
 const content = sponsors as SponsorsContent;
 
-function parseSponsorDate(value: string) {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-
-  if (!match) {
-    throw new Error(
-      `Invalid sponsor start date "${value}". Expected YYYY-MM-DD.`,
-    );
-  }
-
-  const [, year, month, day] = match;
-  const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
-
-  if (
-    date.getUTCFullYear() !== Number(year) ||
-    date.getUTCMonth() !== Number(month) - 1 ||
-    date.getUTCDate() !== Number(day)
-  ) {
-    throw new Error(`Invalid sponsor start date "${value}".`);
-  }
-
-  return date;
-}
-
-function getActiveRecognitions<T extends { startDate: string }>(
-  entries: T[],
-  now = new Date(),
-) {
-  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-
-  return entries
-    .map((entry) => ({
-      entry,
-      startDate: parseSponsorDate(entry.startDate),
-    }))
-    .filter(({ startDate }) => {
-      const expirationDate = new Date(startDate);
-      expirationDate.setUTCFullYear(expirationDate.getUTCFullYear() + 1);
-
-      return startDate.getTime() <= today && today < expirationDate.getTime();
-    })
-    .sort((a, b) => a.startDate.getTime() - b.startDate.getTime())
-    .map(({ entry }) => entry);
-}
+// Evaluated at build time; a scheduled daily rebuild keeps this current.
+const now = buildNow();
 
 function SponsorSection({
   heading,
@@ -64,7 +23,7 @@ function SponsorSection({
   sponsors: Sponsor[];
   size: "principal" | "partner" | "supporter" | "in-kind";
 }) {
-  const activeSponsors = getActiveRecognitions(sponsors).sort((a, b) =>
+  const activeSponsors = getActiveRecognitions(sponsors, now).sort((a, b) =>
     b.startDate.localeCompare(a.startDate),
   );
 
@@ -114,7 +73,7 @@ function RecognitionColumns({
     companies: string[];
   };
 }) {
-  const activeDonors = getActiveRecognitions(individualDonors.donors);
+  const activeDonors = getActiveRecognitions(individualDonors.donors, now);
 
   if (
     activeDonors.length === 0 &&
@@ -177,12 +136,6 @@ function TierRow({
 }
 
 export default function Sponsors() {
-  usePageMeta({
-    title: "Sponsors",
-    description:
-      "Annual, per-concert, and in-kind sponsorship opportunities with the Redmond Tech Orchestra.",
-    path: "/sponsors",
-  });
 
   return (
     <>
@@ -261,9 +214,9 @@ export default function Sponsors() {
             flexWrap: "wrap",
           }}
         >
-          <Link to={content.whySponsor.contact.buttonTo} className="btn">
+          <a href={content.whySponsor.contact.buttonTo} className="btn">
             {content.whySponsor.contact.buttonLabel}
-          </Link>
+          </a>
           <a
             className="btn btn-ghost"
             href="/sponsorship-2026-27.pdf"

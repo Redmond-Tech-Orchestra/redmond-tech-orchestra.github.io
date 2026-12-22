@@ -1,0 +1,67 @@
+---
+import site from "../content/site.json";
+import { normalizePath } from "../lib/site";
+import { MenuIcon, CloseIcon } from "./Icons";
+
+const current = normalizePath(Astro.url.pathname);
+const isActive = (to: string) =>
+  to === "/" ? current === "/" : current === to || current.startsWith(to + "/");
+const links = [...site.nav, { label: "Donate", to: "/donate" }];
+---
+
+<header class="site-header">
+  <div class="container">
+    <a href="/" class="brand">
+      <img src="/img/logo.png" alt="Redmond Tech Orchestra" class="brand-mark-img" width="40" height="40" />
+      <span>{site.orgName}</span>
+    </a>
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      aria-label="Open menu"
+      data-nav-toggle
+    >
+      <span data-nav-icon="open"><MenuIcon /></span>
+      <span data-nav-icon="close" hidden><CloseIcon /></span>
+    </button>
+    <nav id="primary-nav" class="site-nav">
+      <ul>
+        {
+          links.map((item) => (
+            <li>
+              <a
+                href={item.to}
+                class={isActive(item.to) ? "active" : undefined}
+                aria-current={isActive(item.to) ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
+  const nav = document.getElementById("primary-nav");
+  if (toggle && nav) {
+    const openIcon = toggle.querySelector<HTMLElement>('[data-nav-icon="open"]');
+    const closeIcon = toggle.querySelector<HTMLElement>('[data-nav-icon="close"]');
+    const setOpen = (open: boolean) => {
+      nav.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      if (openIcon) openIcon.hidden = open;
+      if (closeIcon) closeIcon.hidden = !open;
+    };
+    toggle.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+    nav.addEventListener("click", (event) => {
+      if ((event.target as HTMLElement).closest("a")) setOpen(false);
+    });
+  }
+</script>
