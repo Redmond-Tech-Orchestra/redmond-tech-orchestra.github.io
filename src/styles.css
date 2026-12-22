@@ -79,8 +79,8 @@ ul { margin: 0 0 1em; padding-left: 1.25rem; }
   top: 0;
   z-index: 50;
   background: rgba(10, 5, 24, 0.7);
+  /* The build adds -webkit-backdrop-filter for Safari (see cssTarget in astro.config.mjs). */
   backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
 .site-header .container {
