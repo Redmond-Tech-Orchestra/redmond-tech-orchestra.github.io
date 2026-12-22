@@ -7,11 +7,13 @@ import type { Concert } from "../content/types";
 import { SectionEyebrow } from "../components/SectionEyebrow";
 import ConcertEntry from "../components/ConcertEntry.astro";
 import ResponsiveImg from "../components/ResponsiveImg";
-import { PRESETS, responsiveImage } from "../lib/images";
+import { PRESETS, responsiveImage, socialImageUrl } from "../lib/images";
+import { ORIGIN } from "../lib/site";
 
 const concerts = (concertsData as Concert[]).filter((c) => c.status !== "tentative");
 const upcoming = concerts.find((c) => c.status === "upcoming");
 const heroImage = await responsiveImage("/img/heroes/home-hero.jpg", PRESETS.hero);
+const heroSocialImage = ORIGIN + (await socialImageUrl("/img/heroes/home-hero.jpg"));
 
 const orgJsonLd = {
   "@context": "https://schema.org",
@@ -24,7 +26,7 @@ const orgJsonLd = {
   foundingLocation: { "@type": "Place", name: "Redmond, Washington" },
   areaServed: { "@type": "Place", name: "Greater Seattle / Eastside, Washington" },
   logo: "https://redmondtechorchestra.org/img/logo.png",
-  image: "https://redmondtechorchestra.org/img/heroes/home-hero.jpg",
+  image: heroSocialImage,
   url: "https://redmondtechorchestra.org/",
   nonprofitStatus: "Nonprofit501c3",
   sameAs: [
