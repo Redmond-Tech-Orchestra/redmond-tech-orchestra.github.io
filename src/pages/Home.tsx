@@ -7,7 +7,7 @@ import { SectionEyebrow } from "../components/SectionEyebrow";
 import ConcertCard from "../components/ConcertCard";
 import { usePageMeta } from "../hooks/usePageTitle";
 
-const concerts = concertsData as Concert[];
+const concerts = (concertsData as Concert[]).filter((c) => c.status !== "tentative");
 
 const orgJsonLd = {
   "@context": "https://schema.org",

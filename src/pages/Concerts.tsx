@@ -7,7 +7,8 @@ import site from "../content/site.json";
 import type { Concert, Venue } from "../content/types";
 import { usePageMeta } from "../hooks/usePageTitle";
 
-const concerts = concertsData as Concert[];
+// Tentative concerts are tracked in concerts.json for planning but not shown publicly.
+const concerts = (concertsData as Concert[]).filter((c) => c.status !== "tentative");
 const venues = venuesData as Record<string, Venue>;
 const SITE_ORIGIN = "https://redmond-tech-orchestra.github.io";
 const DEFAULT_DURATION_HOURS = 2;

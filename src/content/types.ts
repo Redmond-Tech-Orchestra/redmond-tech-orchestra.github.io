@@ -21,7 +21,7 @@ export type Concert = {
   dateDisplay: string | string[];   // human-readable; array for multi-show runs
   venue?: string;         // optional override; otherwise derived from venues[venueId].name
   venueId?: string;       // key into venues.json
-  status: "upcoming" | "past";
+  status: "upcoming" | "past" | "tentative";  // tentative = planned but not public; hidden from the site
   category?: ConcertCategory;  // defaults to "masterworks"
   description: string;
   poster?: string;        // path under /img/concerts/...
