@@ -1,0 +1,106 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero";
+import ConcertEntry from "../components/ConcertEntry.astro";
+import { originalImageUrl, PRESETS, responsiveImage } from "../lib/images";
+import { SectionEyebrow } from "../components/SectionEyebrow";
+import concertsData from "../content/concerts.json";
+import venuesData from "../content/venues.json";
+import site from "../content/site.json";
+import type { Concert, Venue } from "../content/types";
+import { pacificYear } from "../lib/pacificDate";
+
+// Tentative concerts are tracked in concerts.json for planning but not shown publicly.
+const concerts = (concertsData as Concert[]).filter((c) => c.status !== "tentative");
+const venues = venuesData as Record<string, Venue>;
+const SITE_ORIGIN = "https://redmond-tech-orchestra.github.io";
+const DEFAULT_DURATION_HOURS = 2;
+
+function buildEventJsonLd(c: Concert) {
+  const venue = c.venueId ? venues[c.venueId] : undefined;
+  const venueName = venue?.name ?? c.venue ?? "";
+  const start = new Date(c.date);
+  const end = new Date(start.getTime() + DEFAULT_DURATION_HOURS * 60 * 60 * 1000);
+  return {
+    "@context": "https://schema.org",
+    "@type": "MusicEvent",
+    name: c.title,
+    startDate: c.date,
+    endDate: end.toISOString(),
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: {
+      "@type": "Place",
+      name: venueName,
+      address: venue
+        ? {
+            "@type": "PostalAddress",
+            streetAddress: venue.streetAddress,
+            addressLocality: venue.addressLocality,
+            addressRegion: venue.addressRegion,
+            postalCode: venue.postalCode,
+            addressCountry: venue.addressCountry,
+          }
+        : venueName,
+    },
+    description: c.description,
+    image: c.poster ? [`${SITE_ORIGIN}${originalImageUrl(c.poster)}`] : undefined,
+    organizer: {
+      "@type": "MusicGroup",
+      name: site.orgName,
+      url: `${SITE_ORIGIN}/`,
+    },
+    performer: {
+      "@type": "MusicGroup",
+      name: site.orgName,
+    },
+    offers: c.ticketsUrl
+      ? {
+          "@type": "Offer",
+          url: c.ticketsUrl,
+          availability: "https://schema.org/InStock",
+        }
+      : undefined,
+  };
+}
+
+const sorted = [...concerts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+// Group by the concert's year in Pacific time (not the build machine's timezone).
+const groups = new Map<number, Concert[]>();
+for (const c of sorted) {
+  const year = pacificYear(new Date(c.date));
+  if (!groups.has(year)) groups.set(year, []);
+  groups.get(year)!.push(c);
+}
+
+const heroImage = await responsiveImage("/img/heroes/orchestra-kpc.jpg", PRESETS.hero);
+---
+
+<BaseLayout
+  title="Concerts"
+  description="Upcoming and past Redmond Tech Orchestra concerts. Free and low-cost orchestral performances across Redmond, Bellevue, and the greater Eastside."
+  path="/concerts"
+  jsonLd={[sorted.map(buildEventJsonLd)]}
+>
+  <PageHero title="Concerts" image={heroImage} />
+  <section class="block">
+    <div class="container">
+      {
+        Array.from(groups.entries()).map(([year, yearConcerts]) => (
+          <div class="concert-section">
+            <SectionEyebrow>{String(year)}</SectionEyebrow>
+            <ul class="concert-list">
+              {yearConcerts.map((c, i) => (
+                <li>
+                  {i > 0 && <hr class="concert-divider" />}
+                  <ConcertEntry concert={c} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,132 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import site from "../content/site.json";
+import home from "../content/home.json";
+import concertsData from "../content/concerts.json";
+import type { Concert } from "../content/types";
+import { SectionEyebrow } from "../components/SectionEyebrow";
+import ConcertEntry from "../components/ConcertEntry.astro";
+import ResponsiveImg from "../components/ResponsiveImg";
+import { PRESETS, responsiveImage } from "../lib/images";
+
+const concerts = (concertsData as Concert[]).filter((c) => c.status !== "tentative");
+const upcoming = concerts.find((c) => c.status === "upcoming");
+const heroImage = await responsiveImage("/img/heroes/home-hero.jpg", PRESETS.hero);
+
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "MusicGroup",
+  name: "Redmond Tech Orchestra",
+  alternateName: "RTO",
+  description:
+    "A community orchestra of working tech professionals based in Redmond, Washington. We perform free and low-cost concerts across the Eastside.",
+  foundingDate: "2024",
+  foundingLocation: { "@type": "Place", name: "Redmond, Washington" },
+  areaServed: { "@type": "Place", name: "Greater Seattle / Eastside, Washington" },
+  logo: "https://redmondtechorchestra.org/img/logo.png",
+  image: "https://redmondtechorchestra.org/img/heroes/home-hero.jpg",
+  url: "https://redmondtechorchestra.org/",
+  nonprofitStatus: "Nonprofit501c3",
+  sameAs: [
+    "https://www.instagram.com/redmondtechorchestra/",
+    "https://www.facebook.com/people/Redmond-Tech-Orchestra/61557022596926/",
+    "https://www.youtube.com/@RedmondTechOrchestra",
+    "https://www.tiktok.com/@redmondtechorch",
+  ],
+};
+---
+
+<BaseLayout
+  title="Home"
+  description="The Redmond Tech Orchestra is a 501(c)(3) community orchestra of working musicians performing free and low-cost concerts on the Eastside of Seattle."
+  path="/"
+  jsonLd={[orgJsonLd]}
+>
+  <div class="hero-photo" role="img" aria-label="Redmond Tech Orchestra performing">
+    <ResponsiveImg image={heroImage} alt="" loading="eager" fetchPriority="high" />
+  </div>
+
+  <section class="hero-intro">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">{home.hero.eyebrow}</p>
+        <h1>{home.hero.headline}</h1>
+        <p class="hero-subhead">{home.hero.subhead}</p>
+      </div>
+      <div class="actions">
+        <a href={upcoming ? "#next-concert" : "/concerts"} class="btn">Upcoming Concerts</a>
+        <a href="/about" class="btn btn-ghost">About Us</a>
+      </div>
+    </div>
+  </section>
+
+  {
+    upcoming && (
+      <section id="next-concert" class="block">
+        <div class="container">
+          <SectionEyebrow>Next Concert</SectionEyebrow>
+          <ul class="concert-list">
+            <li>
+              <ConcertEntry concert={upcoming} />
+            </li>
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="block">
+    <div class="container intro-block">
+      <SectionEyebrow>{home.intro.eyebrow}</SectionEyebrow>
+      <h2>{home.intro.heading}</h2>
+      {home.intro.body.map((p) => <p class="intro-body">{p}</p>)}
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <SectionEyebrow>{home.highlights.eyebrow}</SectionEyebrow>
+      <ul class="video-highlights">
+        {
+          home.highlights.videos.map((v) => (
+            <li class="video-highlight">
+              <a
+                href={`https://www.youtube.com/watch?v=${v.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={v.title}
+              >
+                <div class="video-thumb">
+                  <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" />
+                  <span class="video-play" aria-hidden="true">▶</span>
+                </div>
+                <h3>{v.title}</h3>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="text-center mt-2">
+        <a class="btn btn-ghost" href={site.social.youtube} target="_blank" rel="noopener noreferrer">
+          More on YouTube
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container text-center" style="max-width: 720px">
+      <h2>Support our growth</h2>
+      <p class="section-lead">
+        {site.orgName} is a registered 501(c)(3) nonprofit. Your tax-deductible donation helps us keep
+        ticket prices low and bring more orchestral music to the Eastside.
+      </p>
+      <p class="section-lead">
+        Interested in sponsoring as a business? <a href="/sponsor">View available sponsorship packages</a>.
+      </p>
+      <div class="actions">
+        <a href="/donate" class="btn">Donate</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

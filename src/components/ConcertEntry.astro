@@ -1,0 +1,25 @@
+---
+import type { Concert } from "../content/types";
+import { PRESETS, originalImageUrl, responsiveImage } from "../lib/images";
+import ConcertCard from "./ConcertCard";
+import PosterLightbox from "./PosterLightbox";
+
+type Props = { concert: Concert };
+const { concert } = Astro.props;
+
+const poster = concert.poster;
+const thumb = poster
+  ? await responsiveImage(
+      poster,
+      concert.posterOrientation === "landscape" ? PRESETS.posterLandscape : PRESETS.posterPortrait,
+    )
+  : undefined;
+---
+
+<ConcertCard concert={concert}>
+  {
+    poster && thumb && (
+      <PosterLightbox client:idle slot="poster" thumb={thumb} full={originalImageUrl(poster)} title={concert.title} />
+    )
+  }
+</ConcertCard>

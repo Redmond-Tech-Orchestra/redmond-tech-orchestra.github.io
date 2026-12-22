@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero";
+import CommunityPhotos from "../components/CommunityPhotos";
+import { SectionEyebrow } from "../components/SectionEyebrow";
+import community from "../content/community.json";
+import type { CommunityContent } from "../content/types";
+import { PRESETS, responsiveImage } from "../lib/images";
+
+const content = community as CommunityContent;
+const heroImage = await responsiveImage(content.hero.image.src, PRESETS.hero);
+const photos = await Promise.all(
+  content.photos.map(async (photo) => ({
+    image: await responsiveImage(photo.src, PRESETS.carousel),
+    alt: photo.alt,
+  })),
+);
+---
+
+<BaseLayout
+  title="Community"
+  description="Redmond Tech Orchestra musicians visit local high schools to coach student orchestras, share repertoire, and inspire the next generation."
+  path="/community"
+>
+  <PageHero title={content.hero.eyebrow} image={heroImage} />
+
+  <section class="block">
+    <div class="container">
+      <SectionEyebrow>{content.tagline}</SectionEyebrow>
+      {content.intro.map((paragraph) => <p class="intro-body community-intro">{paragraph}</p>)}
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <SectionEyebrow>{content.stats.heading}</SectionEyebrow>
+      <p class="intro-body community-intro">{content.stats.subheading}</p>
+      <div class="community-highlights">
+        {
+          content.stats.items.map((stat) => (
+            <div class="community-highlight">
+              <span class="community-highlight__number">{stat.number}</span>
+              <span class="community-highlight__label">{stat.label}</span>
+            </div>
+          ))
+        }
+      </div>
+      <CommunityPhotos client:visible photos={photos} />
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container community-cta">
+      <h2>{content.cta.heading}</h2>
+      <p>{content.cta.body}</p>
+      <p>
+        <a href={content.cta.buttonTo} class="btn">{content.cta.buttonLabel}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

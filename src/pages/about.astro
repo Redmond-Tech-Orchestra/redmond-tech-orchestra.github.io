@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import About from "../views/About";
+import about from "../content/about.json";
+import { PRESETS, responsiveImage, responsiveImages } from "../lib/images";
+
+const heroImage = await responsiveImage("/img/hero-orchestra.jpg", PRESETS.hero);
+const storyImage = await responsiveImage("/img/about-moomie.jpg", PRESETS.column);
+const images = {
+  ...(await responsiveImages(
+    about.team.map((m) => ("image" in m ? m.image : undefined)),
+    PRESETS.teamPhoto,
+  )),
+  ...(await responsiveImages(
+    about.memberQuotes.map((q) => ("image" in q ? q.image : undefined)),
+    PRESETS.memberPhoto,
+  )),
+};
+---
+
+<BaseLayout
+  title="About"
+  description="Founded in 2024 by musicians working in tech, the Redmond Tech Orchestra is a community orchestra dedicated to making orchestral music accessible across the Eastside of Seattle."
+  path="/about"
+>
+  <About heroImage={heroImage} storyImage={storyImage} images={images} />
+</BaseLayout>
