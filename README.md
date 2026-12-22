@@ -12,7 +12,12 @@ environment, server, deploy flows, request diagrams), see the
 - **Astro (static output) + TypeScript**: every public page is pre-rendered to its own HTML file
   (`/about` → `dist/about.html`) with its title, description, canonical URL, and Open Graph/Twitter
   tags in the initial HTML. GitHub Pages serves each URL directly with HTTP 200, and unknown URLs get
-  `dist/404.html` with a real HTTP 404. URLs have no trailing slash (`/about`, not `/about/`).
+  `dist/404.html` with a real HTTP 404. Canonical URLs have no trailing slash (`/about`, not
+  `/about/`). Because GitHub Pages can't send a 301, the build also emits a small stub at
+  `dist/<route>/index.html` for each non-home page. GitHub Pages serves it at `/about/`, and it
+  points `rel="canonical"` at `/about` and immediately redirects there (meta refresh plus
+  `location.replace`, keeping any query string and hash). Internal links and the sitemap always use
+  the no-slash form, and unknown paths return 404 with or without a trailing slash.
 - **React islands**: React is only shipped to the browser for interactive pieces (the contact form,
   the concert poster lightbox, and the community photo carousel). Other React components render to
   static HTML at build time.
@@ -150,7 +155,9 @@ firewall) lives in the [infra repo](https://github.com/Redmond-Tech-Orchestra/in
 
 To match GitHub Pages, the preview server must resolve extensionless URLs to their generated
 `.html` file and return the generated 404 page for unknown URLs, for example
-`try_files $uri $uri.html $uri/ =404;` with `error_page 404 /404.html;`. A single-page-app fallback to
+`try_files $uri $uri.html $uri/ =404;` with `error_page 404 /404.html;`. With that order, `/about`
+serves `about.html` and `/about/` serves the `about/index.html` redirect stub, the same as GitHub
+Pages. A single-page-app fallback to
 `/index.html` would serve the home page at every route.
 
 Required GitHub Actions secrets for the preview workflow:
