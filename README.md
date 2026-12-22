@@ -34,7 +34,7 @@ The footer's Follow section includes Eventbrite, Instagram, Facebook, YouTube, a
 TikTok. Update their URLs in `site.json` under `social`; set a URL to `null`
 to hide that link.
 
-To add a new concert, append an entry to `concerts.json`. To move a concert to the past, change its `status` from `"upcoming"` to `"past"`.
+To add a new concert, append an entry to `concerts.json`. To move a concert to the past, change its `status` from `"upcoming"` to `"past"`. Use `"status": "tentative"` for a concert that is planned but not public yet: it stays in `concerts.json` (so Moomie can track it) but is hidden from the site until it changes to `"upcoming"`.
 
 ### 2. Presentation layer — [src/components/](src/components/) and [src/pages/](src/pages/)
 
