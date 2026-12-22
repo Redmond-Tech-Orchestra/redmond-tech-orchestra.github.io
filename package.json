@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "test": "node --test \"src/**/*.test.ts\""
+    "test": "node --test \"src/**/*.test.ts\"",
+    "engrave:year-nav": "node tools/year-nav-engraver/engrave.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",
@@ -24,6 +25,7 @@
     "@types/node": "^24.19.5",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
+    "@viritura/score-engine": "0.2.9",
     "typescript": "^5.5.3"
   },
   "engines": {

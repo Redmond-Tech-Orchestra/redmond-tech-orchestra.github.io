@@ -75,6 +75,27 @@ for (const c of sorted) {
 }
 
 const heroImage = await responsiveImage("/img/heroes/orchestra-kpc.jpg", PRESETS.hero);
+
+// Optional engraved excerpt per year: src/assets/year-nav/<year>.svg, plus clef.svg for the treble
+// clef that opens the staff. Generated from tools/year-nav-engraver/scores by `npm run engrave:year-nav`.
+// Each SVG uses one unit per staff space, so its viewBox width sizes its measure.
+const yearMusicFiles = import.meta.glob<string>("../assets/year-nav/*.svg", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+const yearMusic = new Map<number, { svg: string; width: number }>();
+let clef: { svg: string; width: number } | undefined;
+for (const [path, svg] of Object.entries(yearMusicFiles)) {
+  const width = Number(svg.match(/viewBox="[^"]*?\S+\s+\S+\s+(\S+)/)?.[1]);
+  if (!width) continue;
+  if (path.endsWith("/clef.svg")) {
+    clef = { svg, width };
+    continue;
+  }
+  const year = Number(path.match(/(\d{4})\.svg$/)?.[1]);
+  if (year) yearMusic.set(year, { svg, width });
+}
 ---
 
 <BaseLayout
@@ -87,8 +108,39 @@ const heroImage = await responsiveImage("/img/heroes/orchestra-kpc.jpg", PRESETS
   <section class="block">
     <div class="container">
       {
+        groups.size > 1 && (
+          <nav class="year-nav" id="years" aria-label="Jump to year">
+            <ol class="year-nav__staff">
+              {
+                clef && (
+                  <li class="year-nav__clef" aria-hidden="true" style={`--music-width: ${clef.width}`}>
+                    <span class="year-nav__music" set:html={clef.svg} />
+                  </li>
+                )
+              }
+              {Array.from(groups.keys()).sort((a, b) => a - b).map((year) => {
+                const music = yearMusic.get(year);
+                return (
+                  <li
+                    class:list={["year-nav__measure", { "year-nav__measure--music": music }]}
+                    style={music ? `--music-width: ${music.width}` : undefined}
+                  >
+                    <a class="year-nav__link" href={`#${year}`} aria-label={String(year)} title={String(year)}>
+                      <span class="year-nav__mark" aria-hidden="true">
+                        {String(year).slice(-2)}
+                      </span>
+                      {music && <span class="year-nav__music" set:html={music.svg} />}
+                    </a>
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
+        )
+      }
+      {
         Array.from(groups.entries()).map(([year, yearConcerts]) => (
-          <div class="concert-section">
+          <div class="concert-section" id={String(year)}>
             <SectionEyebrow>{String(year)}</SectionEyebrow>
             <ul class="concert-list">
               {yearConcerts.map((c, i) => (
@@ -103,4 +155,26 @@ const heroImage = await responsiveImage("/img/heroes/orchestra-kpc.jpg", PRESETS
       }
     </div>
   </section>
+  {
+    groups.size > 1 && (
+      <a class="back-to-years" href="#years" aria-label="Back to years" title="Back to years">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+          <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    )
+  }
 </BaseLayout>
+
+<script>
+  // Show the back-to-years button once the year strip has scrolled above the viewport. Without JavaScript the button stays visible.
+  const nav = document.getElementById("years");
+  const button = document.querySelector<HTMLElement>(".back-to-years");
+  if (nav && button && "IntersectionObserver" in window) {
+    button.classList.add("back-to-years--hidden");
+    new IntersectionObserver(([entry]) => {
+      const passed = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      button.classList.toggle("back-to-years--hidden", !passed);
+    }).observe(nav);
+  }
+</script>

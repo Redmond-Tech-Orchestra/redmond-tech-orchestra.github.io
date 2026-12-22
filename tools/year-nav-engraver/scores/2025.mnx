@@ -1,0 +1,42 @@
+{
+  "mnx": { "version": 1 },
+  "global": {
+    "measures": [
+      { "time": { "count": 6, "unit": 4 }, "key": { "fifths": 0 } }
+    ]
+  },
+  "parts": [
+    {
+      "measures": [
+        {
+          "clefs": [{ "clef": { "sign": "G", "staffPosition": -2 } }],
+          "sequences": [
+            {
+              "content": [
+                {
+                  "id": "a1",
+                  "duration": { "base": "quarter" },
+                  "slurs": [{ "target": "a5" }],
+                  "notes": [{ "pitch": { "step": "B", "alter": -1, "octave": 3 } }]
+                },
+                { "id": "a2", "duration": { "base": "quarter" }, "notes": [{ "pitch": {                 "step": "E", "alter": -1, "octave": 4 } }] },
+                                { "id": "a3", "duration": { "base": "quarter" }, "notes": [{ "pitch": { "step": "B", "octave": 3 } }] },
+                {
+                  "id": "a4",
+                  "duration": { "base": "half" },
+                  "notes": [{ "id": "a4n", "pitch": { "step": "B", "alter": -1, "octave": 4 }, "ties": [{ "target": "a5n" }] }]
+                },
+                {
+                  "id": "a5",
+                  "duration": { "base": "eighth" },
+                  "notes": [{ "id": "a5n", "pitch": { "step": "B", "alter": -1, "octave": 4 } }]
+                },
+                { "id": "a6", "duration": { "base": "eighth" }, "rest": {} }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
