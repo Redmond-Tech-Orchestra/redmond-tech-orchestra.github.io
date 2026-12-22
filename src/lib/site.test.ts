@@ -1,6 +1,19 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { trailingSlashRedirectHtml } from "./site.ts";
+import { findLegacyOrigin, trailingSlashRedirectHtml } from "./site.ts";
+
+test("findLegacyOrigin flags the old github.io origin but not the repository link", () => {
+  assert.deepEqual(
+    findLegacyOrigin('"url":"https://redmond-tech-orchestra.github.io/" src="//Redmond-Tech-Orchestra.github.io/x.jpg"'),
+    ["https://redmond-tech-orchestra.github.io", "//Redmond-Tech-Orchestra.github.io"],
+  );
+  assert.deepEqual(
+    findLegacyOrigin(
+      "https://redmondtechorchestra.org/ https://github.com/Redmond-Tech-Orchestra/redmond-tech-orchestra.github.io",
+    ),
+    [],
+  );
+});
 
 test("trailing-slash stub canonicalizes and redirects to the no-slash URL", () => {
   const html = trailingSlashRedirectHtml("/about");

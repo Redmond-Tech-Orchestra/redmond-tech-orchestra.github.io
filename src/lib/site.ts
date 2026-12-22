@@ -1,6 +1,17 @@
 export const SITE_NAME = "Redmond Tech Orchestra";
 export const ORIGIN = "https://redmondtechorchestra.org";
 
+/**
+ * The site's old GitHub Pages origin. Matches it as an origin ("//host"), not
+ * the repository path github.com/Redmond-Tech-Orchestra/redmond-tech-orchestra.github.io.
+ */
+const LEGACY_ORIGIN = /(?:https?:)?\/\/redmond-tech-orchestra\.github\.io/gi;
+
+/** Every use of the old GitHub Pages origin in `text`; build output must use ORIGIN instead. */
+export function findLegacyOrigin(text: string): string[] {
+  return text.match(LEGACY_ORIGIN) ?? [];
+}
+
 /** Public pages, in sitemap order. Keep in sync with src/pages/. */
 export const PUBLIC_ROUTES = [
   "/",

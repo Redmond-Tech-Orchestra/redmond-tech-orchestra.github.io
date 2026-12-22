@@ -9,11 +9,11 @@ import venuesData from "../content/venues.json";
 import site from "../content/site.json";
 import type { Concert, Venue } from "../content/types";
 import { pacificYear } from "../lib/pacificDate";
+import { ORIGIN } from "../lib/site";
 
 // Tentative concerts are tracked in concerts.json for planning but not shown publicly.
 const concerts = (concertsData as Concert[]).filter((c) => c.status !== "tentative");
 const venues = venuesData as Record<string, Venue>;
-const SITE_ORIGIN = "https://redmond-tech-orchestra.github.io";
 const DEFAULT_DURATION_HOURS = 2;
 
 function buildEventJsonLd(c: Concert) {
@@ -44,11 +44,11 @@ function buildEventJsonLd(c: Concert) {
         : venueName,
     },
     description: c.description,
-    image: c.poster ? [`${SITE_ORIGIN}${originalImageUrl(c.poster)}`] : undefined,
+    image: c.poster ? [`${ORIGIN}${originalImageUrl(c.poster)}`] : undefined,
     organizer: {
       "@type": "MusicGroup",
       name: site.orgName,
-      url: `${SITE_ORIGIN}/`,
+      url: `${ORIGIN}/`,
     },
     performer: {
       "@type": "MusicGroup",
