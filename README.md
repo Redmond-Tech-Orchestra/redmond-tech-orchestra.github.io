@@ -35,7 +35,8 @@ All site copy and data lives in JSON files. Edit these to update the website wit
 | --- | --- |
 | [`site.json`](src/content/site.json) | Org name, tagline, nav links, donate URL, social links, footer copy |
 | [`about.json`](src/content/about.json) | About page intro paragraphs and "highlights" cards |
-| [`concerts.json`](src/content/concerts.json) | All concerts (upcoming + past) with date, venue, program, ticket/recording links |
+| [`concerts.json`](src/content/concerts.json) | All concerts (upcoming + past) with performance times, venue, program, ticket/recording links |
+| [`venues.json`](src/content/venues.json) | Venue names and addresses, keyed by the `venueId` that concerts use |
 | [`sponsors.json`](src/content/sponsors.json) | Sponsor recognition, names displayed as logo captions, and sponsorship packages |
 
 The shape of each JSON file is described in [src/content/types.ts](src/content/types.ts).
@@ -45,6 +46,18 @@ TikTok. Update their URLs in `site.json` under `social`; set a URL to `null`
 to hide that link.
 
 To add a new concert, append an entry to `concerts.json`. To move a concert to the past, change its `status` from `"upcoming"` to `"past"`. Use `"status": "tentative"` for a concert that is planned but not public yet: it stays in `concerts.json` (so Moomie can track it) but is hidden from the site until it changes to `"upcoming"`.
+
+List every show of a concert in `performances`, in order. Each entry is a start time in Pacific time with its UTC
+offset (`-07:00` during daylight saving time, `-08:00` otherwise), or just a date when no start time is published:
+
+```json
+"performances": ["2027-04-01T19:00:00-07:00", "2027-04-03T16:00:00-07:00"]
+```
+
+The site formats these as the visible date lines ("April 1, 2027 · 7:00 PM") and emits one MusicEvent per performance
+in the page's structured data, with a default 2-hour `endDate`. Set `venueId` to a key in `venues.json`. `npm test`
+fails on an unknown `venueId`, a malformed or out-of-order performance, or a UTC offset that doesn't match Pacific
+time on that date.
 
 To add a new page, create `src/pages/<name>.astro` using `BaseLayout` (pass its title, description, and
 `path`), and add the path to `PUBLIC_ROUTES` in [src/lib/site.ts](src/lib/site.ts) so it appears in the sitemap.
