@@ -57,6 +57,20 @@ The production workflow rebuilds and redeploys daily just after midnight Pacific
 these stay current. To preview another day locally, set `SITE_BUILD_DATE`, for example
 `SITE_BUILD_DATE=2027-10-05 npm run build`.
 
+### Images
+
+Display images (posters, heroes, photos, logos) live in [src/assets/img/](src/assets/img/). JSON content
+still refers to them by their site path, for example `"poster": "/img/concerts/my-poster.jpg"` maps to
+`src/assets/img/concerts/my-poster.jpg`. At build time Astro generates resized WebP versions with
+`srcset`/`sizes` and intrinsic dimensions (see the presets in [src/lib/images.ts](src/lib/images.ts)),
+so phones and desktops download appropriately sized files. Concert cards load a small poster thumbnail;
+the full-size original is only requested when the lightbox opens.
+
+- To add an image, put the file under `src/assets/img/` and reference it from JSON with its `/img/...`
+  path. A path that doesn't match a file fails the build.
+- SVG logos and anything meant to be linked or downloaded directly (PDF programs, the bylaws) stay in
+  `public/` and keep their exact URLs.
+
 ### 2. Presentation layer — [src/components/](src/components/), [src/views/](src/views/), and [src/pages/](src/pages/)
 
 Astro pages and React components that read from the content layer and render the site. Styling lives in a single global stylesheet, [src/styles.css](src/styles.css), using CSS custom properties for theming (see the `:root` block).
@@ -83,9 +97,13 @@ src/
     PageHero.tsx         # page-title banner
     ConcertCard.tsx      # one concert in the listing
     PosterLightbox.tsx   # poster thumbnail + full-size lightbox (island)
+    ConcertEntry.astro   # ConcertCard + build-generated poster images
+    ResponsiveImg.tsx    # <img> with build-generated srcset/sizes
     CommunityPhotos.tsx  # community carousel (island)
+  assets/img/            # display images, optimized at build time
   lib/
     site.ts              # site origin + list of public routes (used for the sitemap)
+    images.ts            # JSON image path -> responsive image (presets per layout)
     pacificDate.ts       # build-time "today" in America/Los_Angeles
     recognition.ts       # sponsor/donor recognition windows (+ tests)
   styles.css             # all styles

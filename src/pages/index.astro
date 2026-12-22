@@ -5,11 +5,13 @@ import home from "../content/home.json";
 import concertsData from "../content/concerts.json";
 import type { Concert } from "../content/types";
 import { SectionEyebrow } from "../components/SectionEyebrow";
-import ConcertCard from "../components/ConcertCard";
-import PosterLightbox from "../components/PosterLightbox";
+import ConcertEntry from "../components/ConcertEntry.astro";
+import ResponsiveImg from "../components/ResponsiveImg";
+import { PRESETS, responsiveImage } from "../lib/images";
 
 const concerts = (concertsData as Concert[]).filter((c) => c.status !== "tentative");
 const upcoming = concerts.find((c) => c.status === "upcoming");
+const heroImage = await responsiveImage("/img/heroes/home-hero.jpg", PRESETS.hero);
 
 const orgJsonLd = {
   "@context": "https://schema.org",
@@ -38,10 +40,11 @@ const orgJsonLd = {
   title="Home"
   description="The Redmond Tech Orchestra is a 501(c)(3) community orchestra of working musicians performing free and low-cost concerts on the Eastside of Seattle."
   path="/"
-  image="https://redmondtechorchestra.org/img/heroes/home-hero.jpg"
   jsonLd={[orgJsonLd]}
 >
-  <div class="hero-photo" role="img" aria-label="Redmond Tech Orchestra performing"></div>
+  <div class="hero-photo" role="img" aria-label="Redmond Tech Orchestra performing">
+    <ResponsiveImg image={heroImage} alt="" loading="eager" fetchPriority="high" />
+  </div>
 
   <section class="hero-intro">
     <div class="container hero-inner">
@@ -64,11 +67,7 @@ const orgJsonLd = {
           <SectionEyebrow>Next Concert</SectionEyebrow>
           <ul class="concert-list">
             <li>
-              <ConcertCard concert={upcoming}>
-                {upcoming.poster && (
-                  <PosterLightbox client:idle slot="poster" src={upcoming.poster} title={upcoming.title} />
-                )}
-              </ConcertCard>
+              <ConcertEntry concert={upcoming} />
             </li>
           </ul>
         </div>

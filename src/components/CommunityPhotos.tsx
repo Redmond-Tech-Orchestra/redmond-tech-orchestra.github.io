@@ -1,8 +1,10 @@
 import { useMemo } from "react";
 import AutoScroll from "embla-carousel-auto-scroll";
 import useEmblaCarousel from "embla-carousel-react";
+import ResponsiveImg from "./ResponsiveImg";
+import type { ResponsiveImage } from "../lib/responsiveImage";
 
-type Photo = { src: string; alt: string };
+type Photo = { image: ResponsiveImage; alt: string };
 
 /** Auto-scrolling community photo carousel. Hydrated as an island. */
 export default function CommunityPhotos({ photos }: { photos: Photo[] }) {
@@ -40,17 +42,16 @@ export default function CommunityPhotos({ photos }: { photos: Photo[] }) {
 
           return (
             <div
-              key={`${photo.src}-${i}`}
+              key={`${photo.image.src}-${i}`}
               className="community-photo-slide"
               role={isDuplicate ? undefined : "group"}
               aria-label={isDuplicate ? undefined : `Photo ${photoIndex + 1} of ${photos.length}`}
               aria-hidden={isDuplicate || undefined}
             >
-              <img
+              <ResponsiveImg
                 className="community-photo"
-                src={photo.src}
+                image={photo.image}
                 alt={isDuplicate ? "" : photo.alt}
-                loading="lazy"
               />
             </div>
           );

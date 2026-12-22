@@ -1,8 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero";
-import ConcertCard from "../components/ConcertCard";
-import PosterLightbox from "../components/PosterLightbox";
+import ConcertEntry from "../components/ConcertEntry.astro";
+import { originalImageUrl, PRESETS, responsiveImage } from "../lib/images";
 import { SectionEyebrow } from "../components/SectionEyebrow";
 import concertsData from "../content/concerts.json";
 import venuesData from "../content/venues.json";
@@ -44,7 +44,7 @@ function buildEventJsonLd(c: Concert) {
         : venueName,
     },
     description: c.description,
-    image: c.poster ? [`${SITE_ORIGIN}${c.poster}`] : undefined,
+    image: c.poster ? [`${SITE_ORIGIN}${originalImageUrl(c.poster)}`] : undefined,
     organizer: {
       "@type": "MusicGroup",
       name: site.orgName,
@@ -73,6 +73,8 @@ for (const c of sorted) {
   if (!groups.has(year)) groups.set(year, []);
   groups.get(year)!.push(c);
 }
+
+const heroImage = await responsiveImage("/img/heroes/orchestra-kpc.jpg", PRESETS.hero);
 ---
 
 <BaseLayout
@@ -81,7 +83,7 @@ for (const c of sorted) {
   path="/concerts"
   jsonLd={[sorted.map(buildEventJsonLd)]}
 >
-  <PageHero title="Concerts" backgroundImage="/img/heroes/orchestra-kpc.jpg" />
+  <PageHero title="Concerts" image={heroImage} />
   <section class="block">
     <div class="container">
       {
@@ -92,9 +94,7 @@ for (const c of sorted) {
               {yearConcerts.map((c, i) => (
                 <li>
                   {i > 0 && <hr class="concert-divider" />}
-                  <ConcertCard concert={c}>
-                    {c.poster && <PosterLightbox client:idle slot="poster" src={c.poster} title={c.title} />}
-                  </ConcertCard>
+                  <ConcertEntry concert={c} />
                 </li>
               ))}
             </ul>

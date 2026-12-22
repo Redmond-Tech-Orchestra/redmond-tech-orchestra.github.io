@@ -1,12 +1,23 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Sponsorship from "../views/Sponsorship";
+import sponsorship from "../content/sponsorship.json";
+import type { SponsorshipContent } from "../content/types";
+import { PRESETS, responsiveImages } from "../lib/images";
+
+const content = sponsorship as SponsorshipContent;
+const images = await responsiveImages(
+  [content.introImage, content.audience.image, content.annualPackages.image, content.contact.image].map(
+    (image) => image?.src,
+  ),
+  PRESETS.figure,
+);
 ---
 
 <BaseLayout
   title="Sponsorship"
-  description="Partner with the Redmond Tech Orchestra for the 2026?27 season. Annual and per-concert sponsorship packages connecting your business with 3,000+ attendees per concert."
+  description="Partner with the Redmond Tech Orchestra for the 2026–27 season. Annual and per-concert sponsorship packages connecting your business with 3,000+ attendees per concert."
   path="/sponsor"
 >
-  <Sponsorship />
+  <Sponsorship images={images} />
 </BaseLayout>

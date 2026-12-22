@@ -4,12 +4,12 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer";
 
 import { ORIGIN, SITE_NAME } from "../lib/site";
+import { socialImageUrl } from "../lib/images";
 
 const DEFAULT_DESCRIPTION =
   "The Redmond Tech Orchestra is a community orchestra of working tech professionals based in Redmond, Washington.";
 const DEFAULT_SOCIAL_DESCRIPTION =
   "A community orchestra of working tech professionals based in Redmond, Washington.";
-const DEFAULT_IMAGE = `${ORIGIN}/img/heroes/home-hero.jpg`;
 
 type Props = {
   /** Page-specific title; the org name is appended. */
@@ -17,13 +17,14 @@ type Props = {
   description?: string;
   /** Path-only canonical URL (e.g. "/concerts"). Omit for pages that should not be canonicalized (404). */
   path?: string;
-  /** Absolute image URL for Open Graph / Twitter cards. */
+  /** Display image path (e.g. "/img/heroes/home-hero.jpg") for Open Graph / Twitter cards. */
   image?: string;
   /** Additional JSON-LD objects for this page. */
   jsonLd?: unknown[];
 };
 
-const { title, description, path, image = DEFAULT_IMAGE, jsonLd = [] } = Astro.props;
+const { title, description, path, image: imagePath = "/img/heroes/home-hero.jpg", jsonLd = [] } = Astro.props;
+const image = ORIGIN + (await socialImageUrl(imagePath));
 const fullTitle = `${title} · ${SITE_NAME}`;
 const canonical = path !== undefined ? ORIGIN + path : undefined;
 const metaDescription = description ?? DEFAULT_DESCRIPTION;

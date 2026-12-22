@@ -24,7 +24,7 @@ export type Concert = {
   status: "upcoming" | "past" | "tentative";  // tentative = planned but not public; hidden from the site
   category?: ConcertCategory;  // defaults to "masterworks"
   description: string;
-  poster?: string;        // path under /img/concerts/...
+  poster?: string;        // display image path, e.g. "/img/concerts/x.jpg" (file lives in src/assets/img/concerts/)
   posterOrientation?: "portrait" | "landscape" | "square";  // defaults to "portrait"
   ticketsUrl?: string;
   pricing?: string;

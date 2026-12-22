@@ -1,13 +1,18 @@
 import { useState } from "react";
 import Lightbox from "./Lightbox";
+import ResponsiveImg from "./ResponsiveImg";
+import type { ResponsiveImage } from "../lib/responsiveImage";
 
 type Props = {
-  src: string;
+  /** Card-sized responsive thumbnail. */
+  thumb: ResponsiveImage;
+  /** Full-resolution poster, only requested when the lightbox opens. */
+  full: string;
   title: string;
 };
 
 /** Concert poster thumbnail that opens a full-size lightbox. Hydrated as an island. */
-export default function PosterLightbox({ src, title }: Props) {
+export default function PosterLightbox({ thumb, full, title }: Props) {
   const [open, setOpen] = useState(false);
   const alt = title + " poster";
   return (
@@ -18,9 +23,9 @@ export default function PosterLightbox({ src, title }: Props) {
         onClick={() => setOpen(true)}
         aria-label={"View " + title + " poster full size"}
       >
-        <img src={src} alt={alt} loading="lazy" itemProp="image" />
+        <ResponsiveImg image={thumb} alt={alt} itemProp="image" />
       </button>
-      {open && <Lightbox src={src} alt={alt} onClose={() => setOpen(false)} />}
+      {open && <Lightbox src={full} alt={alt} onClose={() => setOpen(false)} />}
     </>
   );
 }

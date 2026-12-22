@@ -1,6 +1,17 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Sponsors from "../views/Sponsors";
+import sponsors from "../content/sponsors.json";
+import type { SponsorsContent } from "../content/types";
+import { PRESETS, responsiveImage, responsiveImages } from "../lib/images";
+
+const content = sponsors as SponsorsContent;
+const heroImage = await responsiveImage(content.hero.image.src, PRESETS.hero);
+const { principalPatrons, partners, supporters, inKindPartners } = content.sponsors;
+const logos = {
+  ...(await responsiveImages([...supporters, ...inKindPartners].map((s) => s.logo), PRESETS.logo)),
+  ...(await responsiveImages([...principalPatrons, ...partners].map((s) => s.logo), PRESETS.logoWide)),
+};
 ---
 
 <BaseLayout
@@ -8,5 +19,5 @@ import Sponsors from "../views/Sponsors";
   description="Annual, per-concert, and in-kind sponsorship opportunities with the Redmond Tech Orchestra."
   path="/sponsors"
 >
-  <Sponsors />
+  <Sponsors heroImage={heroImage} logos={logos} />
 </BaseLayout>

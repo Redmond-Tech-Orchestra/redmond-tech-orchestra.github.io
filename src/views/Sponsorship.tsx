@@ -1,14 +1,18 @@
 import PageHero from "../components/PageHero";
+import ResponsiveImg from "../components/ResponsiveImg";
+import type { ResponsiveImage } from "../lib/responsiveImage";
 import { SectionEyebrow } from "../components/SectionEyebrow";
 import sponsorship from "../content/sponsorship.json";
 import type { SponsorshipContent, SponsorshipImage } from "../content/types";
 
 const content = sponsorship as SponsorshipContent;
 
-function SponsorFigure({ image }: { image: SponsorshipImage }) {
+type ImageMap = Record<string, ResponsiveImage>;
+
+function SponsorFigure({ image, images }: { image: SponsorshipImage; images: ImageMap }) {
   return (
     <figure className="sponsor-figure">
-      <img src={image.src} alt={image.alt} loading="lazy" />
+      <ResponsiveImg image={images[image.src]} alt={image.alt} />
       {image.caption && <figcaption>{image.caption}</figcaption>}
     </figure>
   );
@@ -34,7 +38,8 @@ function TierTable({ tiers }: { tiers: { name: string; price: string; benefits: 
   );
 }
 
-export default function Sponsorship() {
+/** `images` holds build-generated images keyed by their JSON path. */
+export default function Sponsorship({ images }: { images: ImageMap }) {
 
   return (
     <>
@@ -59,7 +64,7 @@ export default function Sponsorship() {
           {content.intro.map((paragraph, i) => (
             <p key={i}>{paragraph}</p>
           ))}
-          {content.introImage && <SponsorFigure image={content.introImage} />}
+          {content.introImage && <SponsorFigure image={content.introImage} images={images} />}
         </div>
       </section>
 
@@ -80,7 +85,7 @@ export default function Sponsorship() {
           </p>
           {content.audience.image && (
             <div style={{ maxWidth: 820, margin: "0 auto" }}>
-              <SponsorFigure image={content.audience.image} />
+              <SponsorFigure image={content.audience.image} images={images} />
             </div>
           )}
         </div>
@@ -110,7 +115,7 @@ export default function Sponsorship() {
       <section className="block">
         <div className="container">
           <SectionEyebrow>{content.annualPackages.heading}</SectionEyebrow>
-          {content.annualPackages.image && <SponsorFigure image={content.annualPackages.image} />}
+          {content.annualPackages.image && <SponsorFigure image={content.annualPackages.image} images={images} />}
           <p style={{ maxWidth: 820 }}>{content.annualPackages.lead}</p>
           <TierTable tiers={content.annualPackages.tiers} />
         </div>
@@ -141,7 +146,7 @@ export default function Sponsorship() {
       <section className="block">
         <div className="container" style={{ maxWidth: 820 }}>
           <SectionEyebrow>{content.contact.heading}</SectionEyebrow>
-          {content.contact.image && <SponsorFigure image={content.contact.image} />}
+          {content.contact.image && <SponsorFigure image={content.contact.image} images={images} />}
           <p>{content.contact.body}</p>
           <p style={{ textAlign: "center" }}>
             <a href="/contact?topic=Sponsorship" className="btn">Use the contact form</a>

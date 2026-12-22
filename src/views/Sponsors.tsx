@@ -6,6 +6,8 @@ import type {
 } from "../content/types";
 import { SectionEyebrow } from "../components/SectionEyebrow";
 import PageHero from "../components/PageHero";
+import ResponsiveImg from "../components/ResponsiveImg";
+import type { ResponsiveImage } from "../lib/responsiveImage";
 import { buildNow } from "../lib/pacificDate";
 import { getActiveRecognitions } from "../lib/recognition";
 
@@ -18,10 +20,12 @@ function SponsorSection({
   heading,
   sponsors,
   size,
+  logos,
 }: {
   heading: string;
   sponsors: Sponsor[];
   size: "principal" | "partner" | "supporter" | "in-kind";
+  logos: Record<string, ResponsiveImage>;
 }) {
   const activeSponsors = getActiveRecognitions(sponsors, now).sort((a, b) =>
     b.startDate.localeCompare(a.startDate),
@@ -38,7 +42,7 @@ function SponsorSection({
         {activeSponsors.map((sponsor) => {
           const recognition = (
             <figure className="sponsor-logos__figure">
-              <img src={sponsor.logo} alt="" loading="lazy" />
+              <ResponsiveImg image={logos[sponsor.logo]} alt="" />
               <figcaption>{sponsor.name}</figcaption>
             </figure>
           );
@@ -135,13 +139,19 @@ function TierRow({
   );
 }
 
-export default function Sponsors() {
+type Props = {
+  heroImage: ResponsiveImage;
+  /** Build-generated logos keyed by their JSON path. */
+  logos: Record<string, ResponsiveImage>;
+};
+
+export default function Sponsors({ heroImage, logos }: Props) {
 
   return (
     <>
       <PageHero
         title={content.hero.eyebrow}
-        backgroundImage={content.hero.image.src}
+        image={heroImage}
       />
 
       <section className="block sponsor-logos-block">
@@ -154,16 +164,19 @@ export default function Sponsors() {
             heading="Principal Patrons"
             sponsors={content.sponsors.principalPatrons}
             size="principal"
+            logos={logos}
           />
           <SponsorSection
             heading="Partners"
             sponsors={content.sponsors.partners}
             size="partner"
+            logos={logos}
           />
           <SponsorSection
             heading="Supporters"
             sponsors={content.sponsors.supporters}
             size="supporter"
+            logos={logos}
           />
           <RecognitionColumns
             individualDonors={content.sponsors.recognition.individualDonors}
@@ -175,6 +188,7 @@ export default function Sponsors() {
             heading="In-kind Sponsors"
             sponsors={content.sponsors.inKindPartners}
             size="in-kind"
+            logos={logos}
           />
         </div>
       </section>

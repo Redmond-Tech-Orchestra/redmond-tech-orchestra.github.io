@@ -5,8 +5,16 @@ import CommunityPhotos from "../components/CommunityPhotos";
 import { SectionEyebrow } from "../components/SectionEyebrow";
 import community from "../content/community.json";
 import type { CommunityContent } from "../content/types";
+import { PRESETS, responsiveImage } from "../lib/images";
 
 const content = community as CommunityContent;
+const heroImage = await responsiveImage(content.hero.image.src, PRESETS.hero);
+const photos = await Promise.all(
+  content.photos.map(async (photo) => ({
+    image: await responsiveImage(photo.src, PRESETS.carousel),
+    alt: photo.alt,
+  })),
+);
 ---
 
 <BaseLayout
@@ -14,7 +22,7 @@ const content = community as CommunityContent;
   description="Redmond Tech Orchestra musicians visit local high schools to coach student orchestras, share repertoire, and inspire the next generation."
   path="/community"
 >
-  <PageHero title={content.hero.eyebrow} backgroundImage={content.hero.image.src} />
+  <PageHero title={content.hero.eyebrow} image={heroImage} />
 
   <section class="block">
     <div class="container">
@@ -37,7 +45,7 @@ const content = community as CommunityContent;
           ))
         }
       </div>
-      <CommunityPhotos client:visible photos={content.photos} />
+      <CommunityPhotos client:visible photos={photos} />
     </div>
   </section>
 

@@ -2,11 +2,20 @@ import PageHero from "../components/PageHero";
 import { SectionEyebrow } from "../components/SectionEyebrow";
 import about from "../content/about.json";
 import site from "../content/site.json";
+import ResponsiveImg from "../components/ResponsiveImg";
+import type { ResponsiveImage } from "../lib/responsiveImage";
 
-export default function About() {
+type Props = {
+  heroImage: ResponsiveImage;
+  storyImage: ResponsiveImage;
+  /** Build-generated images keyed by their JSON path. */
+  images: Record<string, ResponsiveImage>;
+};
+
+export default function About({ heroImage, storyImage, images }: Props) {
   return (
     <>
-      <PageHero title="About" backgroundImage="/img/hero-orchestra.jpg" />
+      <PageHero title="About" image={heroImage} />
       <section className="block">
         <div className="container">
           <SectionEyebrow>Our Story</SectionEyebrow>
@@ -22,7 +31,7 @@ export default function About() {
               </div>
             </div>
             <div>
-              <img src="/img/about-moomie.jpg" alt="Moomie, an RTO musician." />
+              <ResponsiveImg image={storyImage} alt="Moomie, an RTO musician." />
             </div>
           </div>
         </div>
@@ -49,7 +58,7 @@ export default function About() {
             {about.team.map((member) => (
               <article className="team-card" key={member.name}>
                 {"image" in member && member.image && (
-                  <img className="team-photo" src={member.image} alt={member.name} loading="lazy" />
+                  <ResponsiveImg className="team-photo" image={images[member.image]} alt={member.name} />
                 )}
                 <h3>{member.name}</h3>
                 <div className="team-role">{member.role}</div>
@@ -69,7 +78,7 @@ export default function About() {
                 <blockquote>{q.quote}</blockquote>
                 <figcaption>
                   {"image" in q && q.image && (
-                    <img className="member-photo" src={q.image} alt="" loading="lazy" />
+                    <ResponsiveImg className="member-photo" image={images[q.image]} alt="" />
                   )}
                   <span className="quote-card__byline">
                     <strong>{q.name}</strong>
