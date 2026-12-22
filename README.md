@@ -76,6 +76,24 @@ the full-size original is only requested when the lightbox opens.
 - SVG logos and anything meant to be linked or downloaded directly (PDF programs, the bylaws) stay in
   `public/` and keep their exact URLs.
 
+### Concerts year strip music
+
+The Concerts page opens with a "jump to year" strip drawn as a short staff: each year is a boxed rehearsal
+mark over one measure of music. The music is engraved from MNX (the W3C JSON music notation format) by
+Viritura's published score engine ([`@viritura/score-engine`](https://www.npmjs.com/package/@viritura/score-engine),
+pinned as a dev dependency) and committed as SVG:
+
+| Path | What it is |
+| --- | --- |
+| [`tools/year-nav-engraver/scores/<year>.mnx`](tools/year-nav-engraver/scores/) | Source music for each year (one short excerpt) |
+| [`tools/year-nav-engraver/engrave.mjs`](tools/year-nav-engraver/engrave.mjs) | Script that engraves every score |
+| [`src/assets/year-nav/`](src/assets/year-nav/) | Generated `<year>.svg` files plus `clef.svg`; don't edit by hand |
+
+After adding or changing a score, run `npm run engrave:year-nav` and commit the MNX and SVG together. A year
+without a score shows an empty measure. Write excerpts in treble clef and C major (`"fifths": 0`) so every
+sharp and flat prints as an accidental, because the strip doesn't show clefs after the first or key
+signatures.
+
 ### 2. Presentation layer — [src/components/](src/components/), [src/views/](src/views/), and [src/pages/](src/pages/)
 
 Astro pages and React components that read from the content layer and render the site. Styling lives in a single global stylesheet, [src/styles.css](src/styles.css), using CSS custom properties for theming (see the `:root` block).

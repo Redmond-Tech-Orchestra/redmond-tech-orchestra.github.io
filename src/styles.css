@@ -869,6 +869,198 @@ select option { background: var(--bg-solid); color: var(--text); }
   aspect-ratio: 4.24 / 17;
 }
 .concert-section--spaced { margin-top: 0; }
+/* Keep year anchors clear of the sticky header. */
+.concert-section[id] { scroll-margin-top: 88px; }
+
+/* ---------- Concerts back-to-years button ---------- */
+/* Floating arrow link to the year strip, styled like the rehearsal marks. */
+#years { scroll-margin-top: 88px; }
+.back-to-years {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--gold);
+  border-radius: 1px;
+  background: var(--bg-solid);
+  color: var(--gold);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.2s ease, visibility 0.2s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.back-to-years:hover,
+.back-to-years:focus-visible {
+  background: var(--gold);
+  color: #1a0f00;
+  text-decoration: none;
+}
+.back-to-years--hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ---------- Concerts year nav ---------- */
+/* Each year is a boxed rehearsal mark over one measure of a short five-line
+   staff. The staff stays on one line and scrolls sideways on narrow screens.
+   Not sticky, so it never stacks under the sticky header. Standard engraving
+   practice: a single-staff system starts without a barline, each measure
+   closes with one, and the piece ends with a final (thin-thick) barline. */
+.year-nav {
+  /* Same staff size as the section eyebrows (.staff-divider). */
+  --staff-space: 8px;
+  --staff-height: calc(var(--staff-space) * 4 + 1px);
+  --staff-ink: #d8d4e6;
+  max-width: 720px;
+  margin: 0 auto clamp(2.5rem, 6vw, 5rem);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  /* Swipe to scroll, without a visible scrollbar. */
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  /* A right-to-left scroll container starts scrolled to its right edge, so
+     the latest year shows first when the staff is wider than the screen. The
+     staff itself is laid out left to right. */
+  direction: rtl;
+}
+.year-nav::-webkit-scrollbar { display: none; }
+.year-nav__staff {
+  direction: ltr;
+  display: flex;
+  /* Center when it fits; when it overflows, start at the left edge so every
+     measure stays reachable by scrolling. */
+  width: max-content;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.year-nav__measure,
+.year-nav__clef {
+  /* Space below the staff for ink under the bottom line (tuplet numbers,
+     stems, ledger lines). */
+  --below-staff: calc(var(--staff-space) * 4);
+  /* Rehearsal mark, clearance for ink above the top line, staff, and the
+     space below it. */
+  --measure-height: calc(
+    var(--staff-height) + var(--staff-space) * 2.5 + var(--below-staff)
+  );
+  position: relative;
+  display: flex;
+  flex: 0 0 4.5rem;
+}
+.year-nav__clef { padding-bottom: var(--measure-height); }
+/* Measures with music are exactly as wide as their engraving, plus room for
+   the closing barline, so there is no stretched empty space. */
+.year-nav__measure--music,
+.year-nav__clef {
+  flex-basis: calc(var(--music-width) * var(--staff-space) + 6px);
+}
+/* Staff lines, drawn per measure so the staff always spans every year. */
+.year-nav__measure::after,
+.year-nav__clef::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--below-staff);
+  height: var(--staff-height);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--staff-ink) 0 1px,
+    transparent 1px var(--staff-space)
+  );
+  pointer-events: none;
+}
+/* Barline closing each measure. */
+.year-nav__measure::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: var(--below-staff);
+  width: 1px;
+  height: var(--staff-height);
+  background: var(--staff-ink);
+  pointer-events: none;
+}
+/* Final barline: thin line, gap, thick line. */
+.year-nav__measure:last-child::before {
+  width: 6px;
+  background: linear-gradient(
+    to right,
+    var(--staff-ink) 0 1px,
+    transparent 1px 3px,
+    var(--staff-ink) 3px 6px
+  );
+}
+/* Engraved excerpt: one SVG unit per staff space, with 4 spaces of margin
+   above and below the staff, centered in the measure. */
+.year-nav__music {
+  position: absolute;
+  left: 0;
+  right: 6px;
+  bottom: 0;
+  height: calc(var(--staff-space) * 12);
+  color: var(--staff-ink);
+  pointer-events: none;
+}
+.year-nav__music svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* The whole measure is the link to its year. */
+.year-nav__link {
+  flex: 1;
+  display: block;
+  padding-bottom: var(--measure-height);
+  color: inherit;
+  transition: opacity 0.2s ease;
+}
+.year-nav__link:hover { text-decoration: none; }
+.year-nav__music {
+  transition: filter 0.2s ease;
+}
+/* Pointing at a measure brings it forward: its music gains a soft gold glow
+   without moving off its staff positions, and the other measures fade back.
+   Hover effects apply only where hover exists, so a tap on touch screens
+   doesn't leave one stuck. */
+@media (hover: hover) {
+  .year-nav__staff:has(.year-nav__link:hover) .year-nav__link:not(:hover) { opacity: 0.4; }
+  .year-nav__link:hover .year-nav__music {
+    filter: drop-shadow(0 0 4px rgba(224, 191, 109, 0.55));
+  }
+  .year-nav__link:hover .year-nav__mark {
+    background: var(--gold);
+    color: #1a0f00;
+  }
+}
+.year-nav__staff:has(.year-nav__link:focus-visible) .year-nav__link:not(:focus-visible) { opacity: 0.4; }
+.year-nav__link:focus-visible .year-nav__music {
+  filter: drop-shadow(0 0 4px rgba(224, 191, 109, 0.55));
+}
+.year-nav__link:focus-visible .year-nav__mark {
+  background: var(--gold);
+  color: #1a0f00;
+}
+.year-nav__mark {
+  display: inline-block;
+  min-width: 2.1em;
+  text-align: center;
+  padding: 0.15em 0.3em;
+  border: 2px solid var(--gold);
+  border-radius: 1px;
+  color: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: lining-nums;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
 
 /* ---------- Home intro block ---------- */
 .intro-block {
