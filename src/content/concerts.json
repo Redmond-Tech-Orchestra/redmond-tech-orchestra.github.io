@@ -7,7 +7,7 @@
       "April 1, 2027 · 7:00 PM",
       "April 3, 2027 · 4:00 PM"
     ],
-    "venueId": "redmond-high-school",
+    "venueId": "redmond-performing-arts-center",
     "status": "upcoming",
     "category": "masterworks",
     "description": "Redmond Tech Orchestra presents Tchaikovsky's powerful Sixth Symphony, the Pathétique.",
@@ -110,7 +110,7 @@
       "July 16, 2026 · 7:00 PM",
       "July 18, 2026 · 4:00 PM"
     ],
-    "venueId": "rpac",
+    "venueId": "redmond-performing-arts-center",
     "status": "past",
     "category": "masterworks",
     "poster": "/img/concerts/shakespeare.jpg",

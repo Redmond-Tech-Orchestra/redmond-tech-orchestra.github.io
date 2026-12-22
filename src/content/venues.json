@@ -1,14 +1,6 @@
 {
-  "rpac": {
+  "redmond-performing-arts-center": {
     "name": "Redmond Performing Arts Center",
-    "streetAddress": "17272 NE 104th St",
-    "addressLocality": "Redmond",
-    "addressRegion": "WA",
-    "postalCode": "98052",
-    "addressCountry": "US"
-  },
-  "redmond-high-school": {
-    "name": "Redmond High School",
     "streetAddress": "17272 NE 104th St",
     "addressLocality": "Redmond",
     "addressRegion": "WA",
