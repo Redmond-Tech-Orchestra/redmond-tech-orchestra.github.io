@@ -3,7 +3,7 @@ import react from "@astrojs/react";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { findUnpairedPrefixes } from "./src/lib/cssPrefixes.ts";
-import { findLegacyOrigin, ORIGIN, PUBLIC_ROUTES, trailingSlashRedirectHtml } from "./src/lib/site.ts";
+import { findLegacyOrigin, MOVED_ROUTES, ORIGIN, PUBLIC_ROUTES, trailingSlashRedirectHtml } from "./src/lib/site.ts";
 
 // GitHub Pages serves /about from about.html and /about/ from about/index.html
 // (no redirect either way), so emit a canonical + redirect stub at
@@ -16,6 +16,21 @@ const trailingSlashRedirects = {
         const folder = new URL(`.${route}/`, dir);
         await mkdir(folder, { recursive: true });
         await writeFile(new URL("index.html", folder), trailingSlashRedirectHtml(route));
+      }
+    },
+  },
+};
+
+// Forward moved pages with the same stub, at both /old and /old/.
+const movedRouteRedirects = {
+  name: "moved-route-redirects",
+  hooks: {
+    "astro:build:done": async ({ dir }) => {
+      for (const [from, to] of Object.entries(MOVED_ROUTES)) {
+        const folder = new URL(`.${from}/`, dir);
+        await mkdir(folder, { recursive: true });
+        await writeFile(new URL("index.html", folder), trailingSlashRedirectHtml(to));
+        await writeFile(new URL(`.${from}.html`, dir), trailingSlashRedirectHtml(to));
       }
     },
   },
@@ -82,7 +97,7 @@ export default defineConfig({
   output: "static",
   trailingSlash: "never",
   build: { format: "file" },
-  integrations: [react(), trailingSlashRedirects, noLegacyOrigin, pairedCssPrefixes],
+  integrations: [react(), trailingSlashRedirects, movedRouteRedirects, noLegacyOrigin, pairedCssPrefixes],
   server: { port: 3000 },
   vite: { build: { cssTarget: CSS_TARGET } },
 });

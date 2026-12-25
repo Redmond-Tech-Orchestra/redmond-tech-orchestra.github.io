@@ -8,8 +8,11 @@ import { SectionEyebrow } from "../components/SectionEyebrow";
 import ConcertEntry from "../components/ConcertEntry.astro";
 import ResponsiveImg from "../components/ResponsiveImg";
 import { PRESETS, responsiveImage, socialImageUrl } from "../lib/images";
+import { buildNow } from "../lib/pacificDate";
+import { seasonLabel } from "../lib/season";
 import { ORIGIN } from "../lib/site";
 
+const season = seasonLabel(buildNow());
 const concerts = (concertsData as Concert[]).filter((c) => c.status !== "tentative");
 const upcoming = concerts.find((c) => c.status === "upcoming");
 const heroImage = await responsiveImage("/img/heroes/home-hero.jpg", PRESETS.hero);
@@ -124,7 +127,7 @@ const orgJsonLd = {
         ticket prices low and bring more orchestral music to the Eastside.
       </p>
       <p class="section-lead">
-        Interested in sponsoring as a business? <a href="/sponsor">View available sponsorship packages</a>.
+        Interested in sponsoring as a business? <a href="/become-a-sponsor">Sponsor our {season} season</a>.
       </p>
       <div class="actions">
         <a href="/donate" class="btn">Donate</a>

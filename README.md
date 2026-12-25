@@ -38,6 +38,7 @@ All site copy and data lives in JSON files. Edit these to update the website wit
 | [`concerts.json`](src/content/concerts.json) | All concerts (upcoming + past) with performance times, venue, program, ticket/recording links |
 | [`venues.json`](src/content/venues.json) | Venue names and addresses, keyed by the `venueId` that concerts use |
 | [`sponsors.json`](src/content/sponsors.json) | Sponsor recognition, names displayed as logo captions, and sponsorship packages |
+| [`sponsorship.json`](src/content/sponsorship.json) | Sponsorship proposal (`/become-a-sponsor`) focuses on why to sponsor. Packages and prices are only in `sponsors.json` for parity. `{season}` becomes the current season, e.g. "2026–27" |
 
 The shape of each JSON file is described in [src/content/types.ts](src/content/types.ts).
 
@@ -61,6 +62,7 @@ time on that date.
 
 To add a new page, create `src/pages/<name>.astro` using `BaseLayout` (pass its title, description, and
 `path`), and add the path to `PUBLIC_ROUTES` in [src/lib/site.ts](src/lib/site.ts) so it appears in the sitemap.
+To rename a page, also add its old address to `MOVED_ROUTES` in the same file so existing links are forwarded.
 
 ### Date-dependent content
 
@@ -70,6 +72,7 @@ Because pages are pre-rendered, anything based on "today" is evaluated when the 
 - Sponsor and individual donor recognition in `sponsors.json` is shown from its `startDate` (inclusive)
   until the same date one year later (exclusive).
 - The footer copyright year.
+- Update PDF name to be neutral so only replace `public/sponsorship-proposal.pdf` in place when its content changes.
 
 The production workflow rebuilds and redeploys daily just after midnight Pacific (see Deployment) so
 these stay current. To preview another day locally, set `SITE_BUILD_DATE`, for example
@@ -120,7 +123,7 @@ src/
     concerts.astro       # /concerts
     community.astro      # /community
     sponsors.astro       # /sponsors
-    sponsor.astro        # /sponsor
+    become-a-sponsor.astro # /become-a-sponsor
     about.astro          # /about
     contact.astro        # /contact (Formspree-powered form, React island)
     donate.astro         # /donate
@@ -142,6 +145,7 @@ src/
     images.ts            # JSON image path -> responsive image (presets per layout)
     pacificDate.ts       # build-time "today" in America/Los_Angeles
     recognition.ts       # sponsor/donor recognition windows (+ tests)
+    season.ts            # sponsorship season label (+ tests)
   styles.css             # all styles
 ```
 

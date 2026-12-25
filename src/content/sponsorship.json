@@ -1,10 +1,10 @@
 {
   "hero": {
-    "title": "2026–27 Sponsorship Proposal",
+    "title": "Sponsor Our {season} Season",
     "subtitle": "Supporting music and community"
   },
   "intro": [
-    "The Redmond Tech Orchestra (RTO) invites you to partner with us for our 2026–27 season. As a distinguished 501(c)(3) nonprofit organization, RTO is dedicated to enriching the cultural landscape of our community through exceptional musical performances. Founded by passionate Microsoft employees, we are proud to present 3–4 captivating concerts annually, drawing an audience of over 3,000 attendees per event.",
+    "The Redmond Tech Orchestra (RTO) invites you to sponsor our {season} season. As a distinguished 501(c)(3) nonprofit organization, RTO is dedicated to enriching the cultural landscape of our community through exceptional musical performances. Founded by passionate Microsoft employees, we are proud to present 3–4 captivating concerts annually, drawing an audience of about 1,000 attendees per event.",
     "Our mission is to make high-quality orchestral music accessible and enjoyable for everyone. We are seeking sponsors to help us continue this tradition and expand our reach. Your support will not only enhance our artistic endeavors but also provide valuable visibility for your business among a diverse and engaged audience."
   ],
   "introImage": {
@@ -28,7 +28,7 @@
         "body": "Residents seeking high-quality, affordable, and family-friendly entertainment."
       }
     ],
-    "footnote": "With an attendance of 3,000+ per performance, sponsoring RTO offers a unique opportunity to connect with a dedicated and appreciative audience. Audience engagement continues to grow, with a rising base of season subscribers and 75% of attendees committed to returning for future concerts.",
+    "footnote": "With about 1,000 attendees per event, sponsoring RTO offers a unique opportunity to connect with a dedicated and appreciative audience. Audience engagement continues to grow, with a rising base of season subscribers and 75% of attendees committed to returning for future concerts.",
     "image": {
       "src": "/img/sponsor/audience-feedback.png",
       "alt": "Audience feedback highlights from recent RTO concert surveys."
@@ -43,7 +43,7 @@
       "highlights": [
         {
           "title": "Stronger Community Presence",
-          "body": "Annual sponsorship ensures repeated exposure across all RTO concerts in a year, reinforcing your brand with our loyal audience. Over 95% of attendees are \"very likely\" to attend again or recommend our concerts. Instead of reaching approximately 1,000 people at one event, you'll connect with 3,000+ attendees across an entire season."
+          "body": "Annual sponsorship ensures repeated exposure across all RTO concerts in a year, reinforcing your brand with our loyal audience. 93% of attendees are \"very likely\" to recommend our concerts. Instead of reaching approximately 1,000 people at one event, you'll connect with 3,000+ attendees across an entire season."
         },
         {
           "title": "Enhanced Engagement",
@@ -63,7 +63,7 @@
         },
         {
           "title": "High-Tier Benefits",
-          "body": "Premium tiers (Gold/Diamond) offer wider recognition—more social media promotion, larger program ads, prime logo placement—which can significantly boost your brand's share of voice in our marketing channels and at events."
+          "body": "Higher tiers (Partner and Principal Patron) offer wider recognition—more social media promotion, larger program ads, prime logo placement—which can significantly boost your brand's share of voice in our marketing channels and at events."
         }
       ]
     },
@@ -84,88 +84,18 @@
       ]
     }
   ],
-  "annualPackages": {
-    "heading": "Annual Sponsorship Packages",
-    "lead": "Commit to a full season of supporting the Redmond Tech Orchestra and gain year-round recognition.",
+  "packages": {
+    "heading": "Find Your Part",
+    "body": "An orchestra needs every part, large and small, and so does the community behind it. Meet the sponsors already playing alongside us, and find the annual, per-concert, or in-kind package that suits you.",
+    "buttonLabel": "Meet our sponsors and see packages",
+    "buttonTo": "/sponsors",
     "image": {
       "src": "/img/sponsor/ensemble-strip.png",
       "alt": "Three photos of RTO ensembles and musicians performing"
-    },
-    "tiers": [
-      {
-        "name": "Supporter",
-        "price": "$1,000 / year",
-        "benefits": [
-          "Logo on RTO website (Sponsor page)",
-          "Recognition in concert programs (one season)",
-          "Social media mention (one post per season)"
-        ]
-      },
-      {
-        "name": "Partner",
-        "price": "$2,500 / year",
-        "benefits": [
-          "All Supporter benefits, plus:",
-          "Prominent logo placement on RTO website",
-          "Logo and dedicated recognition in all concert programs (one season)",
-          "Two social media mentions per season",
-          "Opportunity to display marketing materials"
-        ]
-      },
-      {
-        "name": "Presenting Sponsor",
-        "price": "$5,000 / year",
-        "benefits": [
-          "All Partner benefits, plus:",
-          "\"Presented by [Your Company Name]\" recognition on concert marketing materials and program covers (one season)",
-          "Logo featured prominently on RTO website homepage",
-          "Four social media mentions per season",
-          "Opportunity to speak briefly at one concert and host company booth during intermission",
-          "Two VIP concert season packages"
-        ]
-      }
-    ]
-  },
-  "perConcertPackages": {
-    "heading": "Per-Concert Sponsorship Packages",
-    "lead": "Choose to sponsor a single concert and connect with our audience for a specific event.",
-    "tiers": [
-      {
-        "name": "Supporter",
-        "price": "$300 / concert",
-        "benefits": [
-          "Recognition in the program for the sponsored concert",
-          "Social media mention (one post for the sponsored concert)"
-        ]
-      },
-      {
-        "name": "Partner",
-        "price": "$500 / concert",
-        "benefits": [
-          "All Supporter benefits for the sponsored concert, plus:",
-          "Logo and dedicated ⅓-page recognition in the program for the sponsored concert",
-          "One VIP ticket to the sponsored concert"
-        ]
-      },
-      {
-        "name": "Concert Sponsor",
-        "price": "$700 / concert",
-        "benefits": [
-          "All Partner benefits for the sponsored concert, plus:",
-          "\"Concert sponsored by [Your Company Name]\" recognition on concert marketing materials and program cover for the sponsored concert",
-          "Opportunity to introduce the orchestra at the sponsored concert",
-          "Opportunity to host a company booth during intermission",
-          "Two VIP tickets to the sponsored concert"
-        ]
-      }
-    ]
-  },
-  "inKind": {
-    "heading": "Non-Cash Sponsorship Opportunities",
-    "body": "In addition to financial sponsorships, RTO also welcomes in-kind support. If your company can provide goods or services that benefit the orchestra—such as hospitality, meals, printing, venue support, professional services, raffle items, or other event-related needs—we would be pleased to recognize your generosity and discuss appropriate sponsorship acknowledgment."
+    }
   },
   "contact": {
     "heading": "Connect With Us",
-    "body": "Partnering with the Redmond Tech Orchestra is an investment in our community's cultural vitality and an excellent opportunity to enhance your brand's visibility. We are eager to discuss how we can create a mutually beneficial relationship."
+    "body": "Music connects people, and we would love to connect with you! Our concerts are made possible by neighbors who chose to be part of them, from local shops to global companies. You might sponsor a season or a single concert, lend us your printing or photography, or trade an ad in our program for a feature in your newsletter. However you join in, we'll be proud to introduce you to our audience. Tell us about your business and what you hope to do, and let's make something wonderful together."
   }
 }

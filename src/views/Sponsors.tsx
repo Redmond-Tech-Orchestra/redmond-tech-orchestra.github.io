@@ -233,7 +233,7 @@ export default function Sponsors({ heroImage, logos }: Props) {
           </a>
           <a
             className="btn btn-ghost"
-            href="/sponsorship-2026-27.pdf"
+            href="/sponsorship-proposal.pdf"
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${content.whySponsor.contact.download} (opens in a new tab)`}

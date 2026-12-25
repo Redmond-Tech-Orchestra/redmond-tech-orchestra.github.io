@@ -1,5 +1,10 @@
 import PageHero from "../components/PageHero";
 import site from "../content/site.json";
+import { buildNow } from "../lib/pacificDate";
+import { seasonLabel } from "../lib/season";
+
+// Evaluated at build time; a scheduled daily rebuild keeps this current.
+const season = seasonLabel(buildNow());
 
 export default function Donate() {
   return (
@@ -18,7 +23,7 @@ export default function Donate() {
           </p>
           <p>
             Interested in sponsoring as a business?{" "}
-            <a href="/sponsor">See our 2026&ndash;27 sponsorship packages</a>{" "}
+            <a href="/become-a-sponsor">Sponsor our {season} season</a>{" "}
             or <a href="/contact?topic=Sponsorship">reach out via our contact form</a>.
           </p>
           <div className="mt-2">

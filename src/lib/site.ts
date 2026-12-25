@@ -19,10 +19,15 @@ export const PUBLIC_ROUTES = [
   "/about",
   "/donate",
   "/sponsors",
-  "/sponsor",
+  "/become-a-sponsor",
   "/contact",
   "/community",
 ] as const;
+
+/** Old page addresses and where each one now lives; the build emits a redirect stub for each. */
+export const MOVED_ROUTES: Record<string, string> = {
+  "/sponsor": "/become-a-sponsor",
+};
 
 /**
  * Stub served at the trailing-slash form of a route (e.g. /about/ -> about/index.html).
