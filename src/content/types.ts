@@ -136,18 +136,13 @@ export type SponsorshipContent = {
     image?: SponsorshipImage;
   };
   rationaleGroups: SponsorshipRationaleGroup[];
-  annualPackages: {
+  packages: {
     heading: string;
-    lead: string;
-    tiers: SponsorshipTier[];
+    body: string;
+    buttonLabel: string;
+    buttonTo: string;
     image?: SponsorshipImage;
   };
-  perConcertPackages: {
-    heading: string;
-    lead: string;
-    tiers: SponsorshipTier[];
-  };
-  inKind: { heading: string; body: string };
   contact: { heading: string; body: string; image?: SponsorshipImage };
 };
 
@@ -193,7 +188,7 @@ export type SponsorsContent = {
       };
       buttonLabel: string;
       buttonTo: string;
-      download: string;
+      becomeASponsorLabel: string;
       emailtext: string;
     };
   };

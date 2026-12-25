@@ -104,7 +104,7 @@
       },
       "buttonLabel": "Let's talk!",
       "buttonTo": "/contact?topic=Sponsorship",
-      "download": "Review proposal (PDF)",
+      "becomeASponsorLabel": "Learn about sponsorship",
       "emailtext": "Contact us for more information"
     }
   },

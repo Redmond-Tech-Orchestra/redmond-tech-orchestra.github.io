@@ -4,8 +4,11 @@ import type { ResponsiveImage } from "../lib/responsiveImage";
 import { SectionEyebrow } from "../components/SectionEyebrow";
 import sponsorship from "../content/sponsorship.json";
 import type { SponsorshipContent, SponsorshipImage } from "../content/types";
+import { buildNow } from "../lib/pacificDate";
+import { fillSeason } from "../lib/season";
 
-const content = sponsorship as SponsorshipContent;
+// Evaluated at build time; a scheduled daily rebuild keeps this current.
+const content = fillSeason(sponsorship as SponsorshipContent, buildNow());
 
 type ImageMap = Record<string, ResponsiveImage>;
 
@@ -15,26 +18,6 @@ function SponsorFigure({ image, images }: { image: SponsorshipImage; images: Ima
       <ResponsiveImg image={images[image.src]} alt={image.alt} />
       {image.caption && <figcaption>{image.caption}</figcaption>}
     </figure>
-  );
-}
-
-function TierTable({ tiers }: { tiers: { name: string; price: string; benefits: string[] }[] }) {
-  return (
-    <ul className="sponsor-tiers">
-      {tiers.map((tier) => (
-        <li className="sponsor-tier" key={tier.name}>
-          <div className="sponsor-tier__head">
-            <h3>{tier.name}</h3>
-            <div className="sponsor-tier__price">{tier.price}</div>
-          </div>
-          <ul className="sponsor-tier__benefits">
-            {tier.benefits.map((benefit, i) => (
-              <li key={i}>{benefit}</li>
-            ))}
-          </ul>
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -49,7 +32,7 @@ export default function Sponsorship({ images }: { images: ImageMap }) {
         <div className="container" style={{ display: "flex", justifyContent: "center" }}>
           <a
             className="btn btn-ghost"
-            href="/sponsorship-2026-27.pdf"
+            href="/sponsorship-proposal.pdf"
             download
             target="_blank"
             rel="noopener noreferrer"
@@ -113,32 +96,12 @@ export default function Sponsorship({ images }: { images: ImageMap }) {
       ))}
 
       <section className="block">
-        <div className="container">
-          <SectionEyebrow>{content.annualPackages.heading}</SectionEyebrow>
-          {content.annualPackages.image && <SponsorFigure image={content.annualPackages.image} images={images} />}
-          <p style={{ maxWidth: 820 }}>{content.annualPackages.lead}</p>
-          <TierTable tiers={content.annualPackages.tiers} />
-        </div>
-      </section>
-
-      <section className="block">
-        <div className="container">
-          <SectionEyebrow>{content.perConcertPackages.heading}</SectionEyebrow>
-          <p style={{ maxWidth: 820 }}>{content.perConcertPackages.lead}</p>
-          <TierTable tiers={content.perConcertPackages.tiers} />
-        </div>
-      </section>
-
-      <section className="block">
         <div className="container" style={{ maxWidth: 820 }}>
-          <SectionEyebrow>{content.inKind.heading}</SectionEyebrow>
-          <p>
-            {content.inKind.body.split("in-kind support").map((part, i, arr) => (
-              <span key={i}>
-                {part}
-                {i < arr.length - 1 && <strong>in-kind support</strong>}
-              </span>
-            ))}
+          <SectionEyebrow>{content.packages.heading}</SectionEyebrow>
+          {content.packages.image && <SponsorFigure image={content.packages.image} images={images} />}
+          <p>{content.packages.body}</p>
+          <p style={{ textAlign: "center" }}>
+            <a href={content.packages.buttonTo} className="btn">{content.packages.buttonLabel}</a>
           </p>
         </div>
       </section>
