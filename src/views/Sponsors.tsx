@@ -231,15 +231,8 @@ export default function Sponsors({ heroImage, logos }: Props) {
           <a href={content.whySponsor.contact.buttonTo} className="btn">
             {content.whySponsor.contact.buttonLabel}
           </a>
-          <a
-            className="btn btn-ghost"
-            href="/sponsorship-proposal.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${content.whySponsor.contact.download} (opens in a new tab)`}
-            title="Opens in a new tab"
-          >
-            {content.whySponsor.contact.download}
+          <a href="/become-a-sponsor" className="btn btn-ghost">
+            {content.whySponsor.contact.becomeASponsorLabel}
           </a>
         </div>
       </section>

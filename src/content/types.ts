@@ -188,7 +188,7 @@ export type SponsorsContent = {
       };
       buttonLabel: string;
       buttonTo: string;
-      download: string;
+      becomeASponsorLabel: string;
       emailtext: string;
     };
   };
