@@ -868,6 +868,24 @@ select option { background: var(--bg-solid); color: var(--text); }
      (4.24 × 17). */
   aspect-ratio: 4.24 / 17;
 }
+/* Small screens only: smaller symbols, and a min-width that always leaves room
+   for the clef and time signature, so a long heading wraps instead of running
+   into them. The key signature shows when it fits too. Widths are each
+   variant's widest case at this --staff-space. */
+.staff-divider__ornament--time { display: none; }
+@media (max-width: 820px) {
+  .staff-divider {
+    --staff-space: 5px;
+    container-type: inline-size;
+    min-width: 40px;
+  }
+  .staff-divider__ornament--time { display: block; }
+  .staff-divider__ornament--full { display: none; }
+  @container (min-width: 72px) {
+    .staff-divider__ornament--time { display: none; }
+    .staff-divider__ornament--full { display: block; }
+  }
+}
 .concert-section--spaced { margin-top: 0; }
 /* Keep year anchors clear of the sticky header. */
 .concert-section[id] { scroll-margin-top: 88px; }
