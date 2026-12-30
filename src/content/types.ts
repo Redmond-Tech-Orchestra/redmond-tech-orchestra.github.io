@@ -76,6 +76,8 @@ export type SponsorshipImage = {
   src: string;
   alt: string;
   caption?: string;
+  /** Drops the border, for art that fades into the page. */
+  frameless?: boolean;
 };
 
 export type Sponsor = {
@@ -123,6 +125,17 @@ export type CommunityContent = {
   };
 };
 
+export type AudienceFeedbackContent = {
+  heading: string;
+  /** Each question's answers run from strongest to weakest and total 100 percent. */
+  questions: {
+    title: string;
+    summary: string;
+    answers: { label: string; percent: number }[];
+  }[];
+  source: string;
+};
+
 export type SponsorshipContent = {
   hero: { title: string; subtitle: string };
   tagline: string;
@@ -133,7 +146,7 @@ export type SponsorshipContent = {
     lead: string;
     segments: { title: string; body: string }[];
     footnote: string;
-    image?: SponsorshipImage;
+    feedback: AudienceFeedbackContent;
   };
   rationaleGroups: SponsorshipRationaleGroup[];
   packages: {

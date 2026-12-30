@@ -1,3 +1,4 @@
+import AudienceFeedback from "../components/AudienceFeedback";
 import PageHero from "../components/PageHero";
 import ResponsiveImg from "../components/ResponsiveImg";
 import type { ResponsiveImage } from "../lib/responsiveImage";
@@ -14,7 +15,7 @@ type ImageMap = Record<string, ResponsiveImage>;
 
 function SponsorFigure({ image, images }: { image: SponsorshipImage; images: ImageMap }) {
   return (
-    <figure className="sponsor-figure">
+    <figure className={`sponsor-figure${image.frameless ? " sponsor-figure--frameless" : ""}`}>
       <ResponsiveImg image={images[image.src]} alt={image.alt} />
       {image.caption && <figcaption>{image.caption}</figcaption>}
     </figure>
@@ -66,11 +67,7 @@ export default function Sponsorship({ images }: { images: ImageMap }) {
           <p className="mt-2" style={{ maxWidth: 820, marginLeft: "auto", marginRight: "auto" }}>
             {content.audience.footnote}
           </p>
-          {content.audience.image && (
-            <div style={{ maxWidth: 820, margin: "0 auto" }}>
-              <SponsorFigure image={content.audience.image} images={images} />
-            </div>
-          )}
+          <AudienceFeedback feedback={content.audience.feedback} />
         </div>
       </section>
 
