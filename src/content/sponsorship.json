@@ -9,10 +9,11 @@
   ],
   "introImage": {
     "src": "/img/sponsor/heart-wordcloud.png",
+    "frameless": true,
     "alt": "Heart-shaped word cloud of audience feedback featuring words such as Music, Conductor, Quality, and Musicians from RTO concert surveys"
   },
   "audience": {
-    "heading": "Why Sponsor the Redmond Tech Orchestra?",
+    "heading": "Why Sponsor RTO?",
     "lead": "Our concerts attract a broad demographic:",
     "segments": [
       {
@@ -29,14 +30,43 @@
       }
     ],
     "footnote": "With about 1,000 attendees per event, sponsoring RTO offers a unique opportunity to connect with a dedicated and appreciative audience. Audience engagement continues to grow, with a rising base of season subscribers and 75% of attendees committed to returning for future concerts.",
-    "image": {
-      "src": "/img/sponsor/audience-feedback.png",
-      "alt": "Audience feedback highlights from recent RTO concert surveys."
+    "feedback": {
+      "heading": "What Our Audiences Tell Us",
+      "questions": [
+        {
+          "title": "Likelihood to recommend",
+          "summary": "93% rated us 8 or higher",
+          "answers": [
+            { "label": "10 out of 10", "percent": 78 },
+            { "label": "8–9", "percent": 15 },
+            { "label": "7 or below", "percent": 7 }
+          ]
+        },
+        {
+          "title": "Likelihood to attend again",
+          "summary": "91% rated us 8 or higher",
+          "answers": [
+            { "label": "10 out of 10", "percent": 75 },
+            { "label": "8–9", "percent": 16 },
+            { "label": "7 or below", "percent": 9 }
+          ]
+        },
+        {
+          "title": "Prior attendance",
+          "summary": "62% were new to RTO",
+          "answers": [
+            { "label": "First-time attendees", "percent": 62 },
+            { "label": "Attended 1–2 prior events", "percent": 29 },
+            { "label": "Attended 3 or more", "percent": 9 }
+          ]
+        }
+      ],
+      "source": "Based on attendee survey responses from recent RTO concerts."
     }
   },
   "rationaleGroups": [
     {
-      "title": "Local Small Businesses — Connecting with Community & Customers",
+      "title": "Connecting with Community & Customers",
       "body": [
         "Local small businesses thrive on community connections and customer loyalty. RTO concerts bring hundreds of local residents together for a shared cultural experience—families, seniors, and professionals who often dine or shop nearby as part of their concert outing. As a sponsor, you gain direct visibility with these potential customers in a positive, lively setting. By supporting RTO, your business is seen as a true community champion, helping keep live music accessible and affordable for all. This boosts your brand's goodwill and differentiates you as a locally engaged, family-friendly business. Audiences frequently express gratitude that RTO performances are free or low-cost, making them \"affordable for retired seniors and families.\""
       ],
@@ -52,7 +82,7 @@
       ]
     },
     {
-      "title": "Mid-Size Regional Companies — Building Brand & Community Presence",
+      "title": "Building Brand & Community Presence",
       "body": [
         "For growing companies and regional brands, RTO offers high-value exposure and CSR alignment. Our audience represents the Eastside's diverse community: families, professionals, and culturally engaged residents who appreciate sponsors that support local arts. Audience feedback frequently cites gratitude for companies who make these concerts possible. Sponsoring RTO elevates your brand's visibility across the region and demonstrates corporate social responsibility, showing that your company invests in community enrichment and inclusivity. The orchestra's welcoming, family-friendly environment—with dynamic programming from classic symphonies to film and game music—lets you connect your brand to positive shared experiences and emotional moments. Sponsorship also provides networking opportunities and fosters pride among your employees, who enjoy seeing their employer support beloved local events."
       ],
@@ -68,7 +98,7 @@
       ]
     },
     {
-      "title": "Large Corporate Sponsors — Thought Leadership & Community",
+      "title": "Thought Leadership & Community",
       "body": [
         "For major corporations, especially in tech or with Eastside headquarters, sponsoring RTO is a powerful way to demonstrate community leadership, support the arts, and engage the tech community. RTO's origin as a volunteer orchestra founded by Microsoft employees—blending technology professionals and skilled musicians—gives it a unique story that resonates with tech audiences. Our concerts attract a high proportion of tech industry families and employees, providing a relaxed cultural experience that complements life in a tech hub. Your sponsorship aligns your brand with innovation, creativity, and community values. It also offers tangible employee engagement opportunities (VIP concert experiences, team volunteering) that can boost morale and pride internally. By supporting RTO, your company will be seen as an inclusive patron of the arts—fostering diversity (STEAM education, cross-cultural experiences) and enhancing your corporate social responsibility profile in the region."
       ],

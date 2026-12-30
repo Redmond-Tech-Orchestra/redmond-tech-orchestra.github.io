@@ -9,7 +9,7 @@ import { seasonLabel } from "../lib/season";
 
 const content = sponsorship as SponsorshipContent;
 const images = await responsiveImages(
-  [content.introImage, content.audience.image, content.packages.image, content.contact.image].map(
+  [content.introImage, content.packages.image, content.contact.image].map(
     (image) => image?.src,
   ),
   PRESETS.figure,
