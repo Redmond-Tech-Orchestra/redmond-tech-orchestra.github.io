@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useMemo } from "react";
 
 /**
  * Decorative music-staff divider used by the section eyebrow.
@@ -349,22 +349,35 @@ function renderTimeSigFraction(timeSig: { count: number; unit: number }, x: numb
   };
 }
 
-type OpeningOrnamentProps = {
-  /**
-   * Available width for the ornament, expressed in svg-px (i.e. viewBox units
-   * for an SVG that is `VIEWBOX_HEIGHT` tall). Pass `Infinity` to always render
-   * the full variant; the ornament will degrade by dropping the key signature,
-   * then the time signature, then the clef itself when space is tight.
-   */
-  availableSvgPx: number;
-};
+/** The opening with and without its key signature. CSS shows the richest one that fits. */
+const OPENING_VARIANTS = ["full", "time"] as const;
 
-function OpeningOrnament({ availableSvgPx }: OpeningOrnamentProps) {
+type OpeningVariant = (typeof OPENING_VARIANTS)[number];
+
+/**
+ * Pages are static HTML, so the space can't be measured with JavaScript. Both
+ * variants are rendered and the container queries on `.staff-divider` pick one,
+ * dropping the key signature when space is tight.
+ */
+function OpeningOrnaments() {
   // Pick a random clef, key sig, and time sig once per component instance.
   const clef = useMemo(() => pickWeightedClef(), []);
   const keySig = useMemo(() => KEY_SIGS[Math.floor(Math.random() * KEY_SIGS.length)]!, []);
   const timeSig = useMemo(() => TIME_SIGS[Math.floor(Math.random() * TIME_SIGS.length)]!, []);
 
+  return OPENING_VARIANTS.map((variant) => (
+    <OpeningOrnament key={variant} variant={variant} clef={clef} keySig={keySig} timeSig={timeSig} />
+  ));
+}
+
+type OpeningOrnamentProps = {
+  variant: OpeningVariant;
+  clef: Clef;
+  keySig: KeySig;
+  timeSig: TimeSig;
+};
+
+function OpeningOrnament({ variant, clef, keySig, timeSig }: OpeningOrnamentProps) {
   const accidentalCount = Math.abs(keySig.fifths);
   const accidentalGlyph = keySig.fifths > 0 ? SHARP_GLYPH : FLAT_GLYPH;
   const clefPositions = KEY_SIG_POSITIONS_BY_CLEF[clef.signKind];
@@ -388,16 +401,11 @@ function OpeningOrnament({ availableSvgPx }: OpeningOrnamentProps) {
         STAFF_SPACE
       : TIME_SIG_SYMBOL_WIDTH_SP * STAFF_SPACE);
 
-  // ── Responsive variant selection ─────────────────────────────────────────
-  // Compute the right-edge x of each candidate variant in svg-px and pick the
-  // most-detailed variant that fits within `availableSvgPx`. Variants are
-  // ordered from richest to plainest, matching the user-requested degradation:
-  // full → drop key sig → drop time sig → drop clef → bare staff.
+  // Right-edge x of each variant in svg-px.
   const clefX = OPENING_LEFT_PAD_SP * STAFF_SPACE;
   const clefRight = clefX + clef.advanceSp * STAFF_SPACE;
   const trailingPad = OPENING_TRAILING_PAD_SP * STAFF_SPACE;
 
-  const widthClefOnly = clefRight + trailingPad;
   const widthClefTime =
     clefRight + TIMESIG_LEADING_GAP_SP * STAFF_SPACE + timeSigConsumed + trailingPad;
   const widthFull =
@@ -408,29 +416,8 @@ function OpeningOrnament({ availableSvgPx }: OpeningOrnamentProps) {
     timeSigConsumed +
     trailingPad;
 
-  let includeKeySig = accidentalCount > 0;
-  let includeTimeSig = true;
-  let includeClef = true;
-  let chosenWidth: number;
-  if (widthFull <= availableSvgPx) {
-    chosenWidth = widthFull;
-  } else if (widthClefTime <= availableSvgPx) {
-    includeKeySig = false;
-    chosenWidth = widthClefTime;
-  } else if (widthClefOnly <= availableSvgPx) {
-    includeKeySig = false;
-    includeTimeSig = false;
-    chosenWidth = widthClefOnly;
-  } else {
-    includeKeySig = false;
-    includeTimeSig = false;
-    includeClef = false;
-    chosenWidth = 0;
-  }
-
-  // If nothing fits, render nothing — the parent's <StaffLines/> still draws
-  // bare lines across the full container width.
-  if (!includeClef) return null;
+  const includeKeySig = variant === "full" && accidentalCount > 0;
+  const chosenWidth = variant === "full" ? widthFull : widthClefTime;
 
   // Layout positions (only meaningful when their elements are rendered).
   const keySigX = clefRight + CLEF_TO_KEYSIG_GAP_SP * STAFF_SPACE;
@@ -444,7 +431,7 @@ function OpeningOrnament({ availableSvgPx }: OpeningOrnamentProps) {
 
   return (
     <svg
-      className="staff-divider__ornament"
+      className={`staff-divider__ornament staff-divider__ornament--${variant}`}
       role="presentation"
       preserveAspectRatio="xMinYMid meet"
       viewBox={`0 0 ${viewBoxWidth} ${VIEWBOX_HEIGHT}`}
@@ -490,9 +477,8 @@ function OpeningOrnament({ availableSvgPx }: OpeningOrnamentProps) {
       {/* Time signature: common/cut symbols span the full staff (bbox ≈ ±1.5sp
           around baseline). Place alphabetic baseline at the middle line so the
           glyph centers vertically on the staff. Use the same 0.5sp internal
-          leading pad as the fraction renderer. Suppressed when the responsive
-          variant drops the time signature. */}
-      {!includeTimeSig ? null : timeSig.kind === "common" || timeSig.kind === "cut" ? (
+          leading pad as the fraction renderer. */}
+      {timeSig.kind === "common" || timeSig.kind === "cut" ? (
         <text
           x={timeSigX + TIME_SIG_LEADING_PAD_SP * STAFF_SPACE}
           y={MIDDLE_LINE_Y}
@@ -529,38 +515,10 @@ function FinalBarlineOrnament() {
 }
 
 export function StaffDivider({ side }: Props) {
-  const ref = useRef<HTMLSpanElement>(null);
-  // Initialize with Infinity so the first paint renders the full ornament; the
-  // layout effect will immediately measure and downgrade if needed. This keeps
-  // SSR/hydration-style first paints visually rich on wide viewports while
-  // still adapting on narrow ones before the user is likely to notice.
-  const [availableSvgPx, setAvailableSvgPx] = useState<number>(Infinity);
-
-  useLayoutEffect(() => {
-    if (side !== "left") return;
-    const el = ref.current;
-    if (!el) return;
-    const measure = () => {
-      const rect = el.getBoundingClientRect();
-      if (rect.height <= 0) return;
-      // Convert measured CSS px → svg-px using the staff's intrinsic viewBox
-      // height. This matches the units used by OpeningOrnament's width math.
-      setAvailableSvgPx((rect.width * VIEWBOX_HEIGHT) / rect.height);
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [side]);
-
   return (
-    <span ref={ref} className="staff-divider" data-side={side} aria-hidden="true">
+    <span className="staff-divider" data-side={side} aria-hidden="true">
       <StaffLines />
-      {side === "left" ? (
-        <OpeningOrnament availableSvgPx={availableSvgPx} />
-      ) : (
-        <FinalBarlineOrnament />
-      )}
+      {side === "left" ? <OpeningOrnaments /> : <FinalBarlineOrnament />}
     </span>
   );
 }
